@@ -57,12 +57,12 @@ Rigged 3D support is Animator-driven and intended for both `Generic` and `Humano
 - Automated tests are intentionally absent while gameplay mechanics are being worked out; use Unity Editor compilation and manual Play Mode proofs for now.
 - PYS Authoring JSON exports can be used as external diagnostics for contract evidence.
 
-Do not keep broad optional domain matrices or documentation audits in the active suite. If automated tests return after mechanics settle, keep them focused on broken seams without pretending to replace manual proof play.
+Keep active docs focused on current ownership and decisions rather than broad optional domain matrices or execution history. Manual Unity proofs remain the current validation gate.
 
 ## Layout
 
 - `Core/`: stable contracts plus tiny shared type vocabulary such as movement modes, presentation lanes, animation signals, action value language, and narrow optional sinks/publishers; runtime contracts are grouped by seam family such as combat, movement, interaction, session, feedback, time, and scene
-- `Data/`: ScriptableObject definitions, profiles, config assets such as `GameConfig`, and data-backed handoff contracts such as participant and interaction dispatch context; authored combat data lives here, not in the Combat runtime namespace
+- `Data/`: ScriptableObject definitions, profiles, and data-backed handoff contracts such as participant and interaction dispatch context; authored combat data lives here, not in the Combat runtime namespace
 - `Editor/`: tactical custom inspectors for local gameplay fields
 - `Glue/`: bootstrap, lifetime scope, session services, participant services, input routing, participant spawning, route composition, and service-registration wiring that makes authored modules run
 - `Modules/`: reusable gameplay capability families such as character, combat, traversal, hazards, enemies, encounters, environment, interaction/collectibles, feedback, scoring, tabletop, settings, input, spawning, and RPG; broad modules should expose child folders for their real subsystems instead of keeping feature pieces at the module root
@@ -98,6 +98,6 @@ For participant-spawned pawns, profile fields belong on `PawnDefinition`; prefab
 
 - `Docs/CURRENT_STATE_AUDIT.md` for current health, risks, Hygiene baseline, and verification posture.
 - `Docs/ARCHITECTURE_BLUEPRINT.md` for runtime ownership, folderbase, and system boundaries.
-- `Docs/AUTHORING_SURFACE_REFACTOR_AUDIT.md` and `Docs/AUTHORING_SURFACE_REFACTOR_CHANGELOG.md` while the package-wide authoring surface simplification lane is active.
+- `Docs/AUTHORING_SURFACE_INVENTORY.md` for current authored-surface ownership and simplification pressure.
 - The installed/source `com.pys.authoring` package docs for PYS Authoring behavior, projections, exports, and target-project integration.
 - `Docs/FEATURE_DEVELOPMENT_ROADMAP.md` for current expansion priorities.

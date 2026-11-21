@@ -115,7 +115,7 @@ Hygiene now has source-derived runtime communication pressure categories for dir
 
 The package test suite has been intentionally removed while gameplay mechanics are being worked out. Use Unity Editor compilation and manual Play Mode proofs as the current validation surface. For docs-only consolidation, use link/reference checks and `git diff --check`.
 
-Manual Authoring Window walkthroughs are still required for user-flow confidence because source and documentation review cannot prove that setup feels clear.
+Until Unity's Interactive Tutorial Framework is installed and a project walkthrough is authored, validate the user setup path manually through native Unity workflows. PYS exports remain diagnostics; the future Unity walkthrough should become the user-facing guide.
 
 The current validation posture is:
 

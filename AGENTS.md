@@ -91,8 +91,10 @@ Do not commit or rely on machine-local absolute paths, `.codex`, Unity layout pa
 
 ### Authoring Validation Protocol
 
-When validating the gameplay authoring path, use Computer Use to drive the Unity Editor like a beginner-to-adaptable user would: open PYS Authoring from `Tools/PYS/Authoring`, follow its guidance, use the Project window Create menu, Hierarchy, Inspector, Add Component, object picker, scene view, and Play Mode. The point is to prove the user can create and customize their own setup from the guidance.
+Until Unity's Interactive Tutorial Framework is installed and a project walkthrough is authored, validate the authoring path manually in the Unity Editor: use the Project window Create menu, Hierarchy, Inspector, Add Component, object picker, scene view, and Play Mode. PYS Authoring remains a diagnostics surface, not the user-facing walkthrough.
 
-Do not satisfy authoring validation by adding one-off scene generators, factory menu items, hidden auto-wire scripts, or generated "proof scenes" that bypass the Authoring Window and native Unity workflow. Those shortcuts can be useful only as separate developer tooling after the real authoring path has been manually proven, and they must not be treated as evidence that the authoring guide works.
+Once the Unity walkthrough exists, follow it as a new user would and verify that it teaches users to create and customize their own setup through native Unity workflows.
+
+Do not satisfy authoring validation with one-off scene generators, factory menu items, hidden auto-wire scripts, or generated "proof scenes" that bypass the user's Unity workflow.
 
 Fix authoring/code issues discovered during the Computer Use pass, but keep the product behavior user-authored: guidance should point to the Unity object, asset, field, or component to customize rather than choosing the user's map, art, layout, camera framing, NPC content, combat shape, or quest structure for them.
