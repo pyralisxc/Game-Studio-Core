@@ -31,7 +31,7 @@ Do not use dated audits, migration notes, or old setup guides as source truth. I
   - Validators witness local semantic readiness.
   - The graph compiles understanding.
   - PYS Authoring observes gameplay contract evidence from its own package lane.
-- Treat PYS Authoring primarily as a codebase-quality and system-health observer. It can also help expose setup guidance, route proof, and Unity evidence, but it must not become a replacement for Unity's native Inspector, prefab, scene, package sample, or Test Runner workflows.
+- Treat PYS Authoring primarily as a codebase-quality and system-health observer. It can also help expose setup guidance, route proof, and Unity evidence, but it must not become a replacement for Unity's native Inspector, prefab, scene, or package sample workflows.
 - Treat gameplay mechanics as shared platform capabilities by default.
 - Check how mechanics apply to `Sprite2D`, `Billboard2_5D`, `Rigged3D`, non-pawn participants, and networking/authority when relevant.
 - Prefer Unity packages, Unity ecosystem packages, and credible free/open packages before writing custom infrastructure.
@@ -77,7 +77,7 @@ Intent, Overview, and Guide form the user-driven development path workbench. Map
 
 ## Validation
 
-Use Unity Test Runner as the preferred project validation surface. Run the relevant EditMode or PlayMode tests from the Unity Editor when validating gameplay, authoring, package, or editor-tool changes.
+The package test suite has been intentionally removed while gameplay mechanics are being worked out. For now, validate relevant changes through Unity Editor compilation and manual Play Mode proofs. Add focused automated tests later when a mechanic and its ownership contract have stabilized.
 
 Manual Unity proof remains first-class evidence. For gameplay feel, authoring usability, scene setup, camera behavior, input, and proof-route confidence, validate in the Unity Editor rather than replacing that work with generated scenes or command-line-only checks.
 

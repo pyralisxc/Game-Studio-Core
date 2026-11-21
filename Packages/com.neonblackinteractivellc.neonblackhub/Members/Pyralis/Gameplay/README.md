@@ -54,10 +54,10 @@ Rigged 3D support is Animator-driven and intended for both `Generic` and `Humano
 ## Verification rule of thumb
 
 - Manual Unity play proofs test gameplay feel and whether the authored route actually works.
-- Automated tests protect data transfer, ownership, routing, PYS contract consumption, and refactor seams.
+- Automated tests are intentionally absent while gameplay mechanics are being worked out; use Unity Editor compilation and manual Play Mode proofs for now.
 - PYS Authoring JSON exports can be used as external diagnostics for contract evidence.
 
-Do not keep broad optional domain matrices or documentation audits in the active suite. The default gate should catch broken seams without pretending to replace manual proof play.
+Do not keep broad optional domain matrices or documentation audits in the active suite. If automated tests return after mechanics settle, keep them focused on broken seams without pretending to replace manual proof play.
 
 ## Layout
 
@@ -68,7 +68,6 @@ Do not keep broad optional domain matrices or documentation audits in the active
 - `Modules/`: reusable gameplay capability families such as character, combat, traversal, hazards, enemies, encounters, environment, interaction/collectibles, feedback, scoring, tabletop, settings, input, spawning, and RPG; broad modules should expose child folders for their real subsystems instead of keeping feature pieces at the module root
 - `Networking/`: ownership, authority, and backend-facing runtime contracts
 - `Presentation/`: cross-feature visual and camera infrastructure
-- `Tests/`: package-level validation infrastructure
 - `Docs/`: setup and architecture notes
 
 Core is intentionally not an implementation home. Authored input setup is owned by `InputProfile`, gameplay config assets live under `Data/Config`, runtime session context lives under `Glue/Lifetime`, and optional feature domains live under `Modules`. The root `NeonBlack.Gameplay` assembly is a compatibility facade over `NeonBlack.Gameplay.Glue`; new composition code should reference or live in Glue directly instead of expanding the facade.

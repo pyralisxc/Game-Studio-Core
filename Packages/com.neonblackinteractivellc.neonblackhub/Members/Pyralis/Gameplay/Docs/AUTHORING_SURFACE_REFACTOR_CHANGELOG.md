@@ -10,6 +10,21 @@ Scope rules:
 - Prefer clean compatibility cuts when references allow.
 - Keep PYS focused primarily on codebase quality, system health, ownership pressure, route semantics, topology, proof readiness, and cross-object setup truth.
 
+## 2026-11-21
+
+### Removing the Runtime Test Suite
+
+Changes:
+
+- Removed the package's nine runtime test files, test assembly definition, and their Unity `.meta` files.
+- The suite is intentionally deferred while gameplay mechanics and ownership contracts are being worked out.
+- Updated active validation guidance to use Unity Editor compilation and manual Play Mode proofs for now.
+
+Verification:
+
+- Confirmed the deleted test asset GUIDs had no references outside the test folder.
+- Confirmed no remaining test assembly or test-source references outside historical changelog entries.
+
 ## 2026-07-11
 
 ### Runtime Test Hygiene Pass

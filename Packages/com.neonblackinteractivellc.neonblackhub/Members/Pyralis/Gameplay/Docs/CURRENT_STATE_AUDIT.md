@@ -113,14 +113,12 @@ Hygiene now has source-derived runtime communication pressure categories for dir
 
 ## Verification Posture
 
-Use Unity Test Runner as the durable gate when runtime/editor code changes. For docs-only consolidation, use link/reference checks and `git diff --check`.
+The package test suite has been intentionally removed while gameplay mechanics are being worked out. Use Unity Editor compilation and manual Play Mode proofs as the current validation surface. For docs-only consolidation, use link/reference checks and `git diff --check`.
 
-Manual Authoring Window walkthroughs are still required for user-flow confidence because static tests can prove graph shape but not whether the setup feels clear.
+Manual Authoring Window walkthroughs are still required for user-flow confidence because source and documentation review cannot prove that setup feels clear.
 
-The default test gate should stay focused on seam protection rather than fake gameplay confidence:
+The current validation posture is:
 
 - **Manual play proofs** answer whether the game actually feels and works in Unity.
-- **Automated tests** protect data transfer, ownership, routing, contracts, graph projections, exports, and refactor seams.
+- **Automated tests** are deferred until mechanics and ownership contracts stabilize; do not recreate the former suite as a parallel source of expectations.
 - **Authoring exports** show what the system currently understands.
-
-Old broad feature-domain matrices, documentation contract audits, classifier detail sweeps, and source-text tests have been removed from the active package. Add new automated tests only when they protect a current seam, data transfer, route projection, or runtime ownership rule. Do not add tests that only lock source prose, stale docs, or simulated gameplay claims that still require a Unity proof.
