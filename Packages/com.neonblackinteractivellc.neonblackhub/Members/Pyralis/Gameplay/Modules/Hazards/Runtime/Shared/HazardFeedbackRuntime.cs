@@ -4,11 +4,14 @@ using NeonBlack.Gameplay.Data.Presentation;
 using NeonBlack.Gameplay.Data.Profiles;
 using TMPro;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Hazards
 {
     [AddComponentMenu("NeonBlack/Gameplay/Hazards/Hazard Feedback Runtime")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.hazard.feedback",
         Category = "V F X, Combat",
@@ -26,6 +29,7 @@ namespace NeonBlack.Gameplay.Modules.Hazards
         Tags = new[] { "capability:VFX", "capability:Combat", "lane:Hazard" },
         Selectable = false
     )]
+#endif
     public class HazardFeedbackRuntime : MonoBehaviour, IRuntimeValidationProvider
 {
         private sealed class Popup

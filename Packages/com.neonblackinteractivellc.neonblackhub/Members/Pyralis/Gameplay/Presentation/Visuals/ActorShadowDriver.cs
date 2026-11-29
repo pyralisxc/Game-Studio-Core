@@ -4,10 +4,13 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using UnityEngine;
 using UnityEngine.Rendering;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.Visuals
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Animation",
         CapabilityPath = "Presentation/Feedback/Actor Shadow Driver",
@@ -23,6 +26,7 @@ namespace NeonBlack.Gameplay.Presentation.Visuals
         SuccessChecks = new[] { "Verify a shadow appears under the actor and scales correctly with height." },
         Tags = new[] { "capability:Animation" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Visuals/Actor Shadow Driver")]
     public class ActorShadowDriver : MonoBehaviour, IRuntimeValidationProvider
     {

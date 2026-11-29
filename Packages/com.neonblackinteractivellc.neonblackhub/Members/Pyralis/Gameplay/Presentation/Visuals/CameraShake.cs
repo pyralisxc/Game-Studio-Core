@@ -1,7 +1,9 @@
 using System.Collections;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.Visuals
 {
@@ -9,6 +11,7 @@ namespace NeonBlack.Gameplay.Presentation.Visuals
     /// Canonical camera shake service for gameplay impact feedback.
     /// Add one to the bootstrap or camera rig; assign Target Transform for a custom rig.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "V F X",
         CapabilityPath = "Presentation/Feedback/Camera Shake",
@@ -25,6 +28,7 @@ namespace NeonBlack.Gameplay.Presentation.Visuals
         SuccessChecks = new[] { "Calling Shake(intensity, duration) causes the target transform to vibrate." },
         Tags = new[] { "capability:VFX", "axiom:Dimensions2D", "axiom:Dimensions3D" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Camera/Camera Shake")]
     public class CameraShake : MonoBehaviour, ICameraShakeSink
     {

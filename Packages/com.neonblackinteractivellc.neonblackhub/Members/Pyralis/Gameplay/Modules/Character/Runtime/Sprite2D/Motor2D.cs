@@ -3,7 +3,9 @@ using NeonBlack.Gameplay.Data.Participants;
 using NeonBlack.Gameplay.Modules.Character;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Character
 {
@@ -11,6 +13,7 @@ namespace NeonBlack.Gameplay.Modules.Character
     /// Coordinates the 2D pawn stack.
     /// Movement, presentation, and reaction ownership live in dedicated 2D components.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Kinetic Motor2 D",
         CapabilityPath = "Movement/Sprite2D/Kinetic Motor",
@@ -29,6 +32,7 @@ namespace NeonBlack.Gameplay.Modules.Character
         RoleTags = new[] { "Motor2D", "PawnRoot", "PhysicalIdentity" },
         Tags = new[] { "capability:KineticMotor2D", "runtime:CharacterPawnGameplay", "axiom:Dimensions2D", "axiom:Realtime", "lane:Sprite2D", "priority:Primary" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Modules/Character/Sprite2D/Motor 2D")]
     [RequireComponent(typeof(Pawn2DMovementComponent))]
     [RequireComponent(typeof(Pawn2DPresentationComponent))]

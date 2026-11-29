@@ -3,13 +3,16 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Profiles;
 using System.Collections.Generic;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions
 {
     /// <summary>
     /// Data-authored game mode composition and session rules.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "mode.definition",
         Category = "Rules",
@@ -27,6 +30,7 @@ namespace NeonBlack.Gameplay.Data.Definitions
         SuccessChecks = new[] { "Assign this Game Mode Definition to a Session Definition asset." },
         Tags = new[] { "capability:Rules", "runtime:ScoringObjectives", "lane:Rules", "priority:Primary" }
     )]
+#endif
 [CreateAssetMenu(menuName = "NeonBlack/Definitions/Game Mode Definition", fileName = "GameModeDefinition", order = 10)]
     public class GameModeDefinition : ScriptableObject, IRuntimeValidationProvider
     {

@@ -2,15 +2,17 @@ using TMPro;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Presentation.HUD.Settings;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.HUD.GameFlow
 {
 /// <summary>
 /// Manages all UI panels: HUD (live score + time) and Game Over screen.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "U I",
         CapabilityPath = "UI/HUD/UI Manager",
@@ -28,6 +30,7 @@ namespace NeonBlack.Gameplay.Presentation.HUD.GameFlow
         SuccessChecks = new[] { "The HUD shows points and survival time when the game starts." },
         Tags = new[] { "capability:UI" }
     )]
+#endif
 [DefaultExecutionOrder(-10)]
 public class GameFlowHudController : MonoBehaviour, IGameplayRuntimeServicesReceiver
 {
@@ -65,7 +68,6 @@ public class GameFlowHudController : MonoBehaviour, IGameplayRuntimeServicesRece
     [SerializeField, Tooltip("Prefix shown before the formatted time value in the HUD (e.g. 'Time: ').")]
     private string _timePrefix = "Time: ";
     [SerializeField, Tooltip("Prefix shown before the score count in the HUD (e.g. 'Points: ').")]
-    [FormerlySerializedAs("_crumbsPrefix")]
     private string _scorePrefix = "Points: ";
 
     private ISessionScoreService _scoreService;

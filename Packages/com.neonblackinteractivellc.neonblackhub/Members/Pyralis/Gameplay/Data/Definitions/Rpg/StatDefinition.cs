@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Rpg
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Stats",
         CapabilityPath = "RPG/Stats/Definitions/Stat Definition",
@@ -15,6 +18,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Rpg
         SuccessChecks = new[] { "Verify the stat is correctly displayed in character profiles and modified by equipment." },
         Tags = new[] { "capability:Stats", "runtime:CharacterPawnGameplay" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/RPG/Stat Definition", fileName = "StatDefinition")]
     public class StatDefinition : ScriptableObject, IRuntimeValidationProvider
     {

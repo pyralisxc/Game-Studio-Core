@@ -2,7 +2,7 @@
 
 This inventory maps current Unity-facing owners, authored data, adapters, and setup/validation responsibilities. It records current structure, not a cleanup checklist.
 
-Unity version checked for this pass: `6000.4.0f1`.
+Project Unity target: `6000.6.10f1` (Editor validation pending).
 
 Inventory snapshot:
 
@@ -10,7 +10,7 @@ Inventory snapshot:
 - Top-level runtime distribution: Core 72, Data 159, Glue 40, Modules 241, Networking 7, Presentation 16.
 - Editor distribution: 30 C# files across the top-level Editor lane and module editor folders.
 - Package assemblies found: 35
-- PYS Authoring is external through `Packages/manifest.json` as `file:../../../Pys Authoring/Packages/com.pys.authoring`
+- PYS Authoring is external and currently unavailable; gameplay contract metadata is gated behind `NEONBLACK_ENABLE_PYS_AUTHORING`.
 
 ## Package Area Snapshot
 
@@ -26,7 +26,7 @@ This is the current ownership and simplification pressure by package area. Count
 | `Modules/Feedback` | 18 | Actor feedback publishers/receivers, participant feedback stream, HUD surfaces, and damage-number output. | Feedback ownership is split between participant routing, concrete HUD widgets, actor feedback, and popup output. Direct TMP label compatibility remains. | Keep concrete HUD widgets. Remove direct label compatibility only after serialized scene refs disappear. Keep `DamageNumberSpawner` as the authored sink surface. |
 | `Modules/Hazards` | 20 | Hazard profiles, runtime zones, spawners, impact data, and hazard feedback. | Several large hazard files suggest profile/application and runtime-output lanes may be mixed. | Audit `HazardSpawner`, `Hazard`, and `HazardDifficultyController` for profile-owned payloads versus scene output before moving code. |
 | `Modules/Rpg` | 38 | RPG services, UI presenters, panel routers, and RPG domain runtime. | UI presenter count and file size are high; risk is one panel becoming a local game framework. | Start with panel presenter ownership tables. Extract reusable view helpers only when multiple presenters duplicate identical UI mechanics. |
-| `Modules/Input` | 5 | Input readers/adapters for participant-owned pawn control. | Low count, but `PlayerInputHandler` remains large and easy to overuse as direct setup surface. | Keep `Motor2DInputAdapter` as beginner surface. Treat `PlayerInputHandler` as lower-level implementation unless custom input routes need it. |
+| `Modules/Input` | 5 | Input readers/adapters for participant-owned pawn control. | `PlayerInputHandler` is large and should remain behind the supported adapter rather than becoming another setup surface. | Keep `Motor2DInputAdapter` as the 2D Add Component surface. Pawn input actions come only from the controlling participant's `InputProfile`. |
 | `Modules/Interaction` | 9 | Collectibles and interaction dispatch surfaces. | Moderate; likely healthy after score-sink cleanup, but generic spawning still needs sample/editor proof. | Keep collectible behavior module-owned. Avoid moving score/hazard coupling back into concrete modules. |
 | `Modules/Tabletop` | 9 | Board/action runtime and scene-facing board UI. | Runtime-created board views are valid output, but presenter complexity can grow quickly. | Keep generated board/piece views as output. Move reusable board UI mechanics to helpers only after duplicate presenter code appears. |
 | `Modules/Traversal` | 9 | Traversal profile application and 3D traversal capability. | Current count is controlled. Main risk is leaking Character references back into traversal. | Preserve Data-owned traversal seams and profile ownership. Do not collapse traversal into movement unless setup becomes clearer. |

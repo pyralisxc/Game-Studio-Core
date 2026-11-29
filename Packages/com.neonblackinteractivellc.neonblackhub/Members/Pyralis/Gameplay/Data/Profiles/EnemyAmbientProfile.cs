@@ -2,10 +2,13 @@ using System;
 using UnityEngine;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Types.Animation;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "enemy.ambient.profile",
         Category = "Combat, Animation",
@@ -23,6 +26,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Combat", "capability:Animation" },
         Selectable = false
     )]
+#endif
 [CreateAssetMenu(menuName = "NeonBlack/Profiles/Enemy Ambient Profile", fileName = "EnemyAmbientProfile")]
     public class EnemyAmbientProfile : ScriptableObject
     {

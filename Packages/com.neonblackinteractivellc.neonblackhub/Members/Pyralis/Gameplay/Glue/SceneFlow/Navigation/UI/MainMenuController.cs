@@ -1,13 +1,16 @@
 using UnityEngine;
 using UnityEngine.UI;
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
 {
     /// <summary>
     /// Main menu controller for a panel-driven gameplay menu scene.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "U I, Setup",
         CapabilityPath = "Core Setup/Navigation/Main Menu Controller",
@@ -25,6 +28,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
         Tags = new[] { "capability:UI", "capability:Setup" },
         Selectable = false
     )]
+#endif
     public class MainMenuController : MonoBehaviour
     {
         [Header("Panels")]

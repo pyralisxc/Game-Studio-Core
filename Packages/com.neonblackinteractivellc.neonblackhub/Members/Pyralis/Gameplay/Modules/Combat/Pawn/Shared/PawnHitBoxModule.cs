@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using NeonBlack.Gameplay.Modules.Combat;
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat, Combat Sensors",
         CapabilityPath = "Combat/Sensors/Pawn Hit Box Module",
@@ -17,6 +20,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "Verify hitboxes are correctly mirrored when the pawn flips direction." },
         Tags = new[] { "capability:Combat", "capability:CombatSensors" }
     )]
+#endif
     public class PawnHitBoxModule : MonoBehaviour
 {
         [SerializeField] private HitBoxSlot[] hitBoxZones;

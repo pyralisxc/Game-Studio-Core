@@ -2,10 +2,13 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Presentation.Visuals;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "V F X, U I",
         CapabilityPath = "Presentation/Feedback/Hazard Feedback Profile",
@@ -17,6 +20,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:VFX", "capability:UI", "runtime:AnimationPresentation" },
         Selectable = false
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Profiles/Hazard Feedback Profile", fileName = "HazardFeedbackProfile")]
     public class HazardFeedbackProfile : ScriptableObject, IRuntimeValidationProvider
     {

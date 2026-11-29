@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
 {
@@ -10,6 +12,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
     /// Create one of these in your project: Assets -> Create -> NeonBlack -> Scene Flow -> Level Registry
     /// </summary>
     [CreateAssetMenu(menuName = "NeonBlack/Scene Flow/Level Registry", fileName = "LevelRegistry")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Setup",
         CapabilityPath = "Core Setup/Navigation/Level Registry",
@@ -22,6 +25,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
         Tags = new[] { "capability:Setup", "runtime:PlatformCore" },
         Selectable = false
     )]
+#endif
     public class LevelRegistry : ScriptableObject, IRuntimeValidationProvider
     {
         public IEnumerable<RuntimeValidationIssue> GetRuntimeValidationIssues()

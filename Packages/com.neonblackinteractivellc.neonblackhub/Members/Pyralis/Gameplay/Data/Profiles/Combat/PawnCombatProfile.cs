@@ -2,13 +2,16 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Definitions.Combat;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
     /// <summary>
     /// Shared combat authoring profile for pawn composition.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Pawn Combat Profile",
@@ -21,6 +24,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Combat", "runtime:Combat", "lane:Combat", "priority:AuxiliaryDefault" },
         Selectable = false
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Profiles/Pawn Combat Profile", fileName = "PawnCombatProfile", order = -20)]
     public class PawnCombatProfile : ScriptableObject, IRuntimeValidationProvider
     {

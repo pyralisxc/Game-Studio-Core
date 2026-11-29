@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat, V F X",
         CapabilityPath = "Combat/Projectiles/Projectile Impact Definition",
@@ -16,6 +19,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Combat
         RoleTags = new[] { "IntentRouteEssential", "CombatDefinitionRouteSupport" },
         Tags = new[] { "capability:Combat", "capability:VFX", "runtime:GunsProjectiles", "runtime:Combat" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Combat/Projectile Impact Definition", fileName = "ProjectileImpactDefinition")]
     public class ProjectileImpactDefinition : ScriptableObject, IRuntimeValidationProvider
     {

@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using UnityEngine.Events;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Hazards
 {
@@ -15,6 +17,7 @@ namespace NeonBlack.Gameplay.Modules.Hazards
 /// Wire into ArcadeGameFlowController's difficulty controller slot.
 /// </summary>
 [AddComponentMenu("NeonBlack/Gameplay/Hazards/Arcade 2D Hazard Pacing")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
     Category = "Combat, Session",
     CapabilityPath = "Combat/Actions/Arcade 2D Hazard Pacing",
@@ -29,6 +32,7 @@ namespace NeonBlack.Gameplay.Modules.Hazards
     SuccessChecks = new[] { "Start the arcade scene and verify hazard timing changes according to the selected pacing mode." },
     Tags = new[] { "capability:Combat", "capability:Session", "axiom:Dimensions2D" }
 )]
+#endif
 public class HazardDifficultyController : GameplayTickBehaviour, IRuntimeValidationProvider
 {
     // Shared structs / enums

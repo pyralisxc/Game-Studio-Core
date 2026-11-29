@@ -3,8 +3,9 @@ using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Enums;
 using UnityEngine;
-using UnityEngine.Serialization;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Enemies
 {
@@ -12,6 +13,7 @@ namespace NeonBlack.Gameplay.Modules.Enemies
     /// Patrol, chase, and attack state-machine AI for 2.5D enemies.
     /// Decomposed into specific modules for movement, combat, detection, and animation.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "enemy.ai.3d",
         Category = "Tactics Aggressive, Steering3 D",
@@ -24,6 +26,7 @@ namespace NeonBlack.Gameplay.Modules.Enemies
         SuccessChecks = new[] { "Place enemy and player in scene. Verify enemy enters 'Chase' state when player enters detection range." },
         Tags = new[] { "capability:TacticsAggressive", "capability:Steering3D", "axiom:Realtime", "axiom:Dimensions3D", "lane:AI", "priority:Primary" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Enemies/Enemy AI")]
     [RequireComponent(typeof(CharacterController))]
     [RequireComponent(typeof(EnemyMovementModule))]
@@ -48,7 +51,6 @@ namespace NeonBlack.Gameplay.Modules.Enemies
         [SerializeField] private Camera presentationCamera;
 
         [Header("Profiles")]
-        [FormerlySerializedAs("enemyFeatureProfile")]
         [SerializeField] private EnemyProfile enemyProfile;
 
         private EnemyActorRuntimeReferences _runtime;

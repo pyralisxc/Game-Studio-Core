@@ -1,12 +1,15 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Core.Actions
 {
     /// <summary>
     /// Service boundary for queued action selection and rules resolution.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Turn Based",
         Surface = AuthoringSurface.RequiredSetup,
@@ -15,6 +18,7 @@ namespace NeonBlack.Gameplay.Core.Actions
         Tags = new[] { "capability:TurnBased" },
         Selectable = false
     )]
+#endif
     public interface IActionQueueService
     {
         int PendingCount { get; }

@@ -2,10 +2,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using NeonBlack.Gameplay.Core.Enums;
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Enemies
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat Sensors",
         CapabilityPath = "Combat/Sensors/Enemy Detection Module",
@@ -15,6 +18,7 @@ namespace NeonBlack.Gameplay.Modules.Enemies
         SuccessChecks = new[] { "Enemy should enter Aggro state when player enters aggroRange." },
         Tags = new[] { "capability:CombatSensors" }
     )]
+#endif
     public class EnemyDetectionModule : MonoBehaviour, IRuntimeValidationProvider
 {
         [Header("Detection")]

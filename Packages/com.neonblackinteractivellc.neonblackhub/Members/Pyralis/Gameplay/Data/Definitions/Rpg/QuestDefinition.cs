@@ -4,10 +4,13 @@ using System.Linq;
 using NeonBlack.Gameplay.Data.Rpg;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Rpg
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.rpg.quest.definition",
         Category = "Dialogue",
@@ -17,6 +20,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Rpg
         SuccessChecks = new[] { "Proof that the quest can be tracked and rewards are correctly defined." },
         Tags = new[] { "capability:Dialogue", "runtime:CharacterPawnGameplay", "lane:RPG" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/RPG/Quest", fileName = "QuestDefinition")]
     public class QuestDefinition : ScriptableObject, IQuestDefinition, IRuntimeValidationProvider
     {

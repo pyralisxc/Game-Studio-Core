@@ -2,10 +2,13 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Actions;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Session, Turn Based",
         CapabilityPath = "Core Setup/Input/Action Definition",
@@ -16,6 +19,7 @@ namespace NeonBlack.Gameplay.Data.Definitions
         Tags = new[] { "capability:Session", "capability:TurnBased", "runtime:BoardCardTabletop" },
         Selectable = false
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Definitions/Action Definition", fileName = "ActionDefinition", order = 60)]
     public class ActionDefinition : ScriptableObject, IRuntimeValidationProvider
     {

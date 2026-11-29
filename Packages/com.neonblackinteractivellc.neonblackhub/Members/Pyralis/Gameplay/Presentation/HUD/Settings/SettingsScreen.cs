@@ -1,13 +1,16 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using UnityEngine.UI;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.HUD.Settings
 {
 /// <summary>
 /// Controls the Settings screen as a full canvas page swap.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "U I, Setup",
         CapabilityPath = "Settings/UI/Settings Screen",
@@ -24,6 +27,7 @@ namespace NeonBlack.Gameplay.Presentation.HUD.Settings
         SuccessChecks = new[] { "Open settings from the menu and verify it pauses gameplay and populates sliders correctly." },
         Tags = new[] { "capability:UI", "capability:Setup" }
     )]
+#endif
 public class SettingsScreen : MonoBehaviour, IGameplayRuntimeServicesReceiver
 {
     [Header("Pages")]

@@ -1,13 +1,16 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
     /// <summary>
     /// Shared reaction and presentation feedback tuning for enemies.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Enemy Reaction Profile",
@@ -19,6 +22,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Combat", "runtime:Combat" },
         Selectable = false
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Profiles/Enemy Reaction Profile", fileName = "EnemyReactionProfile")]
     public class EnemyReactionProfile : ScriptableObject, IRuntimeValidationProvider
     {

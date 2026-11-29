@@ -3,10 +3,13 @@ using System.Linq;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Rpg;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Rpg
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Inventory, Stats",
         CapabilityPath = "RPG/Inventory/Definitions/Equippable Item Definition",
@@ -17,6 +20,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Rpg
         SuccessChecks = new[] { "Verify the item can be equipped into the specified slots and correctly modifies stats." },
         Tags = new[] { "capability:Inventory", "capability:Stats", "runtime:CharacterPawnGameplay" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/RPG/Equippable Item", fileName = "EquippableItemDefinition")]
     public class EquippableItemDefinition : ItemDefinition, IEquippableItem, IRuntimeValidationProvider
     {

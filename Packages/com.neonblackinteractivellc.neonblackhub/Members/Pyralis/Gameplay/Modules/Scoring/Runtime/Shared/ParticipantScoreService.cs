@@ -3,7 +3,9 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Participants;
 using UnityEngine;
 using UnityEngine.Events;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Scoring
 {
@@ -14,6 +16,7 @@ namespace NeonBlack.Gameplay.Modules.Scoring
     /// Register this service through the gameplay composition root and resolve it via DI.
     /// </summary>
     [AddComponentMenu("NeonBlack/Gameplay/Scoring/Participant Score Service")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "proof.ui-hud-menu",
         Category = "Scoring",
@@ -29,6 +32,7 @@ namespace NeonBlack.Gameplay.Modules.Scoring
         SuccessChecks = new[] { "Trigger one score change and verify the service raises score events for a HUD or presenter." },
         Tags = new[] { "capability:Scoring" }
     )]
+#endif
     [DefaultExecutionOrder(-30)]
     public class ParticipantScoreService : GameplayTickBehaviour, IGameService, ISessionScoreService, IParticipantScoreAwardSink, IRuntimeValidationProvider
     {

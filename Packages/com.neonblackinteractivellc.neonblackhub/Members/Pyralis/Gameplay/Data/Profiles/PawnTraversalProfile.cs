@@ -1,13 +1,16 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
     /// <summary>
     /// Shared traversal authoring profile for jumps, dodge, and climb-like features.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Movement",
         CapabilityPath = "Movement/Traversal/Pawn Traversal Profile",
@@ -19,6 +22,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Movement", "runtime:CharacterPawnGameplay" },
         Selectable = false
     )]
+#endif
 [CreateAssetMenu(menuName = "NeonBlack/Profiles/Pawn Traversal Profile", fileName = "PawnTraversalProfile", order = -50)]
     public class PawnTraversalProfile : ScriptableObject, IRuntimeValidationProvider
     {

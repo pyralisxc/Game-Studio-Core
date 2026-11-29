@@ -1,10 +1,13 @@
 using UnityEngine;
 using NeonBlack.Gameplay.Core.Enums;
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Enemies
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Movement",
         CapabilityPath = "Movement/Traversal/Enemy Movement Module",
@@ -15,6 +18,7 @@ namespace NeonBlack.Gameplay.Modules.Enemies
         SuccessChecks = new[] { "Verify enemy can move toward a target and stay grounded." },
         Tags = new[] { "capability:Movement" }
     )]
+#endif
     [RequireComponent(typeof(CharacterController))]
 public class EnemyMovementModule : MonoBehaviour
 {

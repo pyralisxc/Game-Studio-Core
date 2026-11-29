@@ -1,7 +1,9 @@
 using NeonBlack.Gameplay.Data.Participants;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Interaction
 {
@@ -19,6 +21,7 @@ namespace NeonBlack.Gameplay.Modules.Interaction
 ///      Wire them into _collectFX and _destroyFX.
 ///      Both systems are repositioned to the collectible's world position before Play() is called.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Audio, V F X",
         CapabilityPath = "Interaction/Collectibles/Feedback/Collectible Award Feedback 2D",
@@ -35,6 +38,7 @@ namespace NeonBlack.Gameplay.Modules.Interaction
         SuccessChecks = new[] { "Collect a pickup and verify the sparkle particles play and the collection sound triggers." },
         Tags = new[] { "capability:Audio", "capability:VFX" }
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Interaction/Collectibles/Collectible Feedback 2D")]
 [RequireComponent(typeof(AudioSource))]
 public partial class CollectibleFeedback2D : MonoBehaviour, IPickupAwardSink, IGameplayRuntimeServicesReceiver, IRuntimeValidationProvider

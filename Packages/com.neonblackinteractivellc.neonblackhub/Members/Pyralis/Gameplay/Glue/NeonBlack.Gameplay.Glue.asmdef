@@ -18,8 +18,7 @@
     "Unity.Cinemachine",
     "Unity.TextMeshPro",
     "UnityEngine.UI",
-    "VContainer",
-    "Pys.Authoring.Contracts"
+    "VContainer"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

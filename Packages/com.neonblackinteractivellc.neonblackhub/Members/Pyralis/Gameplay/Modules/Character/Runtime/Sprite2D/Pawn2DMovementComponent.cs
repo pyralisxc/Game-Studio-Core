@@ -2,10 +2,13 @@ using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Participants;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Character
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "movement.pawn.2d",
         Category = "Movement",
@@ -29,6 +32,7 @@ namespace NeonBlack.Gameplay.Modules.Character
         RoleTags = new[] { "Movement2D", "TopDownNoGravity", "SideViewGravity" },
         Tags = new[] { "capability:Movement", "runtime:CharacterPawnGameplay", "axiom:Dimensions2D" }
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Modules/Character/Sprite2D/Pawn 2D Movement Component")]
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(PolygonCollider2D))]

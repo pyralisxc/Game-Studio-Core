@@ -2,10 +2,13 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using TMPro;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Feedback
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "V F X",
         CapabilityPath = "Presentation/Feedback/Actor Floating Feedback Receiver",
@@ -20,6 +23,7 @@ namespace NeonBlack.Gameplay.Modules.Feedback
         SuccessChecks = new[] { "Verify world-space popups appear above the actor during combat." },
         Tags = new[] { "capability:VFX" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Feedback/Actor Floating Feedback Receiver")]
     public partial class ActorFloatingFeedbackReceiver : MonoBehaviour, IActorFeedbackReceiver, IRuntimeValidationProvider
     {

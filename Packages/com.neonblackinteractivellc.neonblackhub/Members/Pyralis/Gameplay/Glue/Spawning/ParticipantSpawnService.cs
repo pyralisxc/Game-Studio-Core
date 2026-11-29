@@ -8,13 +8,16 @@ using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.Spawning
 {
     /// <summary>
     /// Spawns and assigns pawns for registered participants using authored PawnDefinitions and service-owned spawn points.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Setup, Session",
         CapabilityPath = "Core Setup/Participants/Participant Spawn Service",
@@ -33,6 +36,7 @@ namespace NeonBlack.Gameplay.Glue.Spawning
         RoleTags = new[] { "IntentRouteEssential", "ParticipantRouteSupport" },
         Tags = new[] { "capability:Setup", "capability:Session", "runtime:PlatformCore", "runtime:CharacterPawnGameplay" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Setup/Participant Spawn Service")]
     public class ParticipantSpawnService : MonoBehaviour, IGameService, IRuntimeValidationProvider
     {

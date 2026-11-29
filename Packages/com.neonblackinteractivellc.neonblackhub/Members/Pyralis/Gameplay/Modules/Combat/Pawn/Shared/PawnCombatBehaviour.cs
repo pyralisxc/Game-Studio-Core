@@ -4,10 +4,13 @@ using NeonBlack.Gameplay.Core.Enums;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using NeonBlack.Gameplay.Data.Participants;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Melee Flow",
         CapabilityPath = "Combat/Actions/Pawn Combat Behaviour",
@@ -19,6 +22,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "Perform an attack combo in Play Mode and verify that 'HitBox.Fire()' is called via animation events and damage is applied." },
         Tags = new[] { "capability:MeleeFlow", "axiom:Realtime", "lane:Combat", "priority:Primary" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Modules/Combat/Pawn/Pawn Combat Behaviour")]
     [RequireComponent(typeof(PawnHitBoxModule))]
     public partial class PawnCombatBehaviour : GameplayTickBehaviour, IPawnCombatModule, IActorCombatMovementInfluence, IActorCombatRequestReceiver, IActorGuardController, ICombatActionStateReader, IDamageModifier, IActorCombatModifierReceiver, IRuntimeValidationProvider

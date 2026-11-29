@@ -16,7 +16,7 @@ Use this package when you want to:
 | `Members/Pyralis/Gameplay/Docs/` | Current architecture and setup guidance for authored gameplay routes. |
 | `Members/Pyralis/Gameplay/Core/` | Stable runtime contracts, narrow seams, and small shared type vocabulary. |
 | `Members/Pyralis/Gameplay/Data/` | ScriptableObject definitions, profiles, config assets, and data-backed handoff contracts. |
-| `Members/Pyralis/Gameplay/Editor/` | Tactical local inspectors, validation helpers, diagnostics, and editor utilities. PYS Authoring lives in the external `com.pys.authoring` package. |
+| `Members/Pyralis/Gameplay/Editor/` | Tactical local inspectors, validation helpers, diagnostics, and editor utilities. PYS Authoring is external and currently unavailable in this project. |
 | `Members/Pyralis/Gameplay/Modules/` | Reusable gameplay capability families. Lane-specific code uses `Sprite2D`, `Billboard2_5D`, and `Rigged3D` folders where applicable. |
 | `Members/Pyralis/Gameplay/Glue/` | Bootstrap, lifetime, session, participant, input-routing, spawning, service-registration, and scene-flow composition that wires authored modules together. |
 | `Members/Pyralis/Gameplay/Networking/` | Optional networking ownership, authority, and replication-facing runtime extensions. |
@@ -24,8 +24,8 @@ Use this package when you want to:
 
 ## Install prerequisites for another Unity project
 
-Neon Black Hub currently has two non-Unity-registry prerequisites: `jp.hadashikick.vcontainer` and the external `com.pys.authoring` package.
-Unity packages cannot reliably add scoped registries, Git dependencies, or local disk dependencies from inside their own `package.json`, so the consuming project must install or expose both prerequisites before adding this package.
+Neon Black Hub currently has one non-Unity-registry prerequisite: `jp.hadashikick.vcontainer`.
+Unity packages cannot reliably add scoped registries, Git dependencies, or local disk dependencies from inside their own `package.json`, so the consuming project must install or expose VContainer before adding this package.
 
 Recommended project manifest setup:
 
@@ -48,7 +48,7 @@ Recommended project manifest setup:
 
 After VContainer resolves in the target project, add `com.neonblackinteractivellc.neonblackhub` through Package Manager or the project manifest. If Package Manager reports invalid dependencies before Unity imports scripts, check the target project's manifest first; copying only this package without the VContainer registry/package will not be enough.
 
-Game Studio Core does not embed PYS Authoring source. Install `com.pys.authoring` through Unity Package Manager from the source package's `package.json`, then let Unity refresh package resolution before compiling NeonBlack Gameplay.
+PYS Authoring integration is temporarily disabled in this package while its external source is unavailable. Gameplay contract metadata is gated behind `NEONBLACK_ENABLE_PYS_AUTHORING`; see the Gameplay README before restoring the package and its assembly references.
 
 ## Handoff verification for another computer
 
@@ -65,12 +65,11 @@ If `package.json` still says an older version, that machine has an older copy of
 
 ## Quick start
 
-1. Read `Members/Pyralis/Gameplay/README.md`, then use Unity Inspector fields, project assets, and PYS Authoring evidence for scene-specific setup guidance.
+1. Read `Members/Pyralis/Gameplay/README.md`, then use Unity's Project window, Hierarchy, Inspector, Add Component, object picker, and scene view to author the setup.
 2. Add `GameplaySessionBootstrap` to your scene.
-3. Open the PYS Authoring Window from the installed `com.pys.authoring` package.
-4. In the Project window, select the folder you want to own the setup assets, then right-click and create the needed `NeonBlack/Gameplay/...` definitions and profiles.
-5. Use the Authoring Window as the route map, and use Inspector fields plus Project-window drag/drop to wire the scene natively.
-6. Use module-owned inspectors for local field setup and PYS Authoring projections for route evidence, proof readiness, and cross-object setup truth.
+3. In the Project window, select the folder that should own setup assets, then use Create to make the needed `NeonBlack/Gameplay/...` definitions and profiles.
+4. Wire scene objects and authored assets through the Hierarchy, Inspector, and object picker.
+5. Enter Play Mode to verify the authored route. Use PYS projections as diagnostics only after the external package is restored.
 
 ## Current source of truth
 
@@ -78,4 +77,4 @@ If `package.json` still says an older version, that machine has an older copy of
 - `GameplaySessionBootstrap` is the Unity-facing startup path for new scenes.
 - `GameplayLifetimeScope` is the runtime DI graph. It registers owned services for the active bootstrap/session path.
 - The active folder structure is `Core/`, `Data/`, `Glue/`, `Modules/`, `Networking/`, `Presentation/`, `Editor/`, and `Docs/`; there are no `Shared/`, `Runtime2D/`, `Runtime3D/`, or `Integrations/` top-level folders.
-- Scene setup should follow Unity-native scene, prefab, and profile ownership, with PYS Authoring projections and current gameplay docs used as evidence and guidance.
+- Scene setup should follow Unity-native scene, prefab, and profile ownership. PYS Authoring projections are currently unavailable; when restored, use them as diagnostics alongside current gameplay docs.

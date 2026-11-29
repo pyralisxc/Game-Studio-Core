@@ -1,8 +1,9 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Participants;
 using UnityEngine;
-using UnityEngine.InputSystem;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Character
 {
@@ -10,6 +11,7 @@ namespace NeonBlack.Gameplay.Modules.Character
 /// Coordinator for a 3D pawn. Sequences four sibling modules each frame and exposes
 /// a combat-facing movement state contract to sibling gameplay modules.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Kinetic Motor3 D",
         CapabilityPath = "Movement/Traversal/Motor3D",
@@ -21,12 +23,13 @@ namespace NeonBlack.Gameplay.Modules.Character
     {
         "Attach Motor3D to the 3D pawn root.",
         "Add all required 3D pawn modules (Input, Movement, Traversal, Presentation).",
-        "Assign the InputSystem_Actions asset on Pawn3DInputModule.",
+        "Assign an InputProfile to the controlling ParticipantDefinition.",
         "Ensure an Animator with the required parameters is present."
     },
         SuccessChecks = new[] { "Pawn responds to Move input and plays walk animations. Optional traversal features such as ledge-climb can extend the explicit traversal sibling when installed." },
         Tags = new[] { "capability:KineticMotor3D", "axiom:Dimensions3D", "axiom:Realtime", "lane:Pawn3D", "priority:Primary" }
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Runtime 3D/Motor 3D")]
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(Pawn3DInputModule))]
@@ -98,10 +101,6 @@ public partial class Motor3D : GameplayTickBehaviour, IActorCombatMovementState,
 
     /// <summary>Play the ClimbUp animation. Call from an external ladder or climbable script.</summary>
     public void TriggerClimbUp() => Traversal.TriggerClimbUp();
-
-    /// <summary>Swap the raw InputActionAsset. Delegates to the input module.</summary>
-    public void SetInputActions(InputActionAsset asset, bool overrideExisting = true) =>
-        Input.SetInputActions(asset, overrideExisting);
 
     private void ResolveDirectCapabilities()
     {

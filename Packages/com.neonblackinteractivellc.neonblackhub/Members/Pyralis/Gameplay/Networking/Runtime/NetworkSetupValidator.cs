@@ -4,13 +4,16 @@ using NeonBlack.Gameplay.Data.Definitions;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Networking.Runtime
 {
     /// <summary>
     /// Shared validation for the NGO-backed gameplay runtime lane.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Networking",
         Surface = AuthoringSurface.RequiredSetup,
@@ -19,6 +22,7 @@ namespace NeonBlack.Gameplay.Networking.Runtime
         Tags = new[] { "capability:Networking" },
         Selectable = false
     )]
+#endif
     public static class NetworkSetupValidator
     {
         public static List<string> GetIssues(SessionDefinition sessionDefinition, NetworkManager networkManager)

@@ -4,10 +4,13 @@ using System.Linq;
 using NeonBlack.Gameplay.Data.Rpg;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Rpg
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.rpg.hub.definition",
         Category = "Session",
@@ -17,6 +20,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Rpg
         SuccessChecks = new[] { "Proof that the hub contains valid interactables and correctly links to a scene." },
         Tags = new[] { "capability:Session", "runtime:PlatformCore", "lane:RPG" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/RPG/Hub Definition", fileName = "HubDefinition")]
     public class HubDefinition : ScriptableObject, IHubDefinition, IRuntimeValidationProvider
     {

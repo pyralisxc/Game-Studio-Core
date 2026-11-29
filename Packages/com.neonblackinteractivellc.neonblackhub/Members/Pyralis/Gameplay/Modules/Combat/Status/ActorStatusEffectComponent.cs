@@ -4,11 +4,14 @@ using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
     [AddComponentMenu("NeonBlack/Gameplay/Combat/Actor Status Effect Component")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "combat.status-effect.component",
         Category = "Combat",
@@ -33,6 +36,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         Tags = new[] { "capability:Combat", "lane:Combat" },
         Selectable = false
     )]
+#endif
     public class ActorStatusEffectComponent : GameplayTickBehaviour, IActorStatusEffectReceiver, IDamageModifier
 {
         private sealed class ActiveStatusEffect

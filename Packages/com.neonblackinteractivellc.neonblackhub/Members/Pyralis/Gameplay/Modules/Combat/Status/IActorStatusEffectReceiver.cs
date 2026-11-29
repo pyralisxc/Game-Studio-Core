@@ -4,10 +4,13 @@ using UnityEngine;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Core.Types.Animation;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "combat.status-effect.receiver",
         Category = "Combat, Stats",
@@ -33,6 +36,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         Tags = new[] { "capability:Combat", "capability:Stats" },
         Selectable = false
     )]
+#endif
     public interface IActorStatusEffectReceiver : IActorStatusEffectSink
     {
     }

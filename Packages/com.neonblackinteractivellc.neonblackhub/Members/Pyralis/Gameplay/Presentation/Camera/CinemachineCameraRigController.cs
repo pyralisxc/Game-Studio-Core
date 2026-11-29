@@ -5,7 +5,9 @@ using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Data.Participants;
 using NeonBlack.Gameplay.Data.Presentation;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.Camera
 {
@@ -14,6 +16,7 @@ namespace NeonBlack.Gameplay.Presentation.Camera
     /// participants and routes gameplay focus targets into Cinemachine, with support for
     /// shared and split-screen modes plus playfield bounds visibility.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "proof.camera-cursor-world",
         Category = "Camera",
@@ -35,6 +38,7 @@ namespace NeonBlack.Gameplay.Presentation.Camera
         RoleTags = new[] { "CameraRig", "Cinemachine", "ParticipantFollow" },
         Tags = new[] { "capability:Camera", "runtime:CameraInput" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Camera/Cinemachine Camera Rig Controller")]
     [ExecuteAlways]
     public class CinemachineCameraRigController : MonoBehaviour, ICameraBoundsProvider, ICameraRigProfileSwitcher

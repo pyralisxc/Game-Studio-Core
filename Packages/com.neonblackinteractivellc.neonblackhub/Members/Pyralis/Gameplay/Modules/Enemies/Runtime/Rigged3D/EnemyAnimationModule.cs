@@ -1,10 +1,13 @@
 using UnityEngine;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Enemies
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Animation",
         CapabilityPath = "Presentation/Feedback/Enemy Animation Module",
@@ -14,6 +17,7 @@ namespace NeonBlack.Gameplay.Modules.Enemies
         SuccessChecks = new[] { "Verify enemy plays walk, hurt, and attack animations." },
         Tags = new[] { "capability:Animation" }
     )]
+#endif
     public class EnemyAnimationModule : MonoBehaviour
 {
         private Animator _animator;

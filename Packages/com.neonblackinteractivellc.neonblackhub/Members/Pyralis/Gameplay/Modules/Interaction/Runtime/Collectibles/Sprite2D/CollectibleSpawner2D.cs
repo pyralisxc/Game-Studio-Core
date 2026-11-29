@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Participants;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Interaction
 {
@@ -15,6 +17,7 @@ namespace NeonBlack.Gameplay.Modules.Interaction
 /// Setup: Attach to the "Spawners" GameObject.
 /// Assign _crumbPrefab (a prefab with Collectible2D component) in the Inspector.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Session",
         CapabilityPath = "Interaction/Collectibles/Spawning/Collectible Spawner 2D",
@@ -30,6 +33,7 @@ namespace NeonBlack.Gameplay.Modules.Interaction
         SuccessChecks = new[] { "Enter Play Mode and verify collectibles appear across the screen." },
         Tags = new[] { "capability:Session", "axiom:Dimensions2D" }
     )]
+#endif
 [DefaultExecutionOrder(-10)]
 [AddComponentMenu("NeonBlack/Gameplay/Interaction/Collectibles/Collectible Spawner 2D")]
 public class CollectibleSpawner2D : GameplayTickBehaviour, IPickupSpawnSurface, IPickupBurstSpawnSurface, IGameplayRuntimeServicesReceiver, IRuntimeValidationProvider

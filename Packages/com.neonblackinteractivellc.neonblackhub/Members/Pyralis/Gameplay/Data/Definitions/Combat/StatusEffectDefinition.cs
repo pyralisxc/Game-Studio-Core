@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Combat
 {
@@ -31,6 +33,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Combat
         RegenBoost
     }
 
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Status Effect Definition",
@@ -41,6 +44,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Combat
         SuccessChecks = new[] { "Apply the effect to an actor and verify its magnitude and duration match the definition." },
         Tags = new[] { "capability:Combat", "runtime:Combat" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Combat/Status Effect", fileName = "StatusEffectDefinition")]
     public class StatusEffectDefinition : ScriptableObject, IRuntimeValidationProvider
     {

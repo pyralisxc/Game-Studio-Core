@@ -2,13 +2,16 @@ using NeonBlack.Gameplay.Data.Definitions;
 using NeonBlack.Gameplay.Data.Participants;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Character
 {
     /// <summary>
     /// Composition root for participant-owned pawns.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "pawn.root",
         Category = "Movement, Session",
@@ -27,6 +30,7 @@ namespace NeonBlack.Gameplay.Modules.Character
         RoleTags = new[] { "IntentRouteEssential", "ParticipantRouteSupport", "PawnRoot" },
         Tags = new[] { "capability:Movement", "capability:Session", "runtime:CharacterPawnGameplay" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Characters/Pawn Root")]
     public partial class PawnRoot : MonoBehaviour, IPawnParticipantInitializer, IPawnParticipantStateReader
     {

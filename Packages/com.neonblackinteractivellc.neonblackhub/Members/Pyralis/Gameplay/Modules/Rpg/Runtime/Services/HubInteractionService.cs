@@ -2,10 +2,13 @@ using System;
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Rpg;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Rpg.Runtime
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.rpg.hub",
         Category = "Dialogue, Puzzle",
@@ -22,6 +25,7 @@ namespace NeonBlack.Gameplay.Modules.Rpg.Runtime
         SuccessChecks = new[] { "Interact with an NPC in the hub and verify the dialogue or interaction flow begins." },
         Tags = new[] { "capability:Dialogue", "capability:Puzzle", "lane:RPG" }
     )]
+#endif
     public sealed class HubInteractionService : IHubInteractionService
 {
         private readonly IInventoryService _inventory;

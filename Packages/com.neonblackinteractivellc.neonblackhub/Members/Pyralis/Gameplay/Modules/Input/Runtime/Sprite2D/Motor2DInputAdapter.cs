@@ -1,7 +1,9 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Definitions;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Input
 {
@@ -10,6 +12,7 @@ namespace NeonBlack.Gameplay.Modules.Input
 /// Use this component on player-controlled 2D pawns.
 /// It translates Unity Input System actions into movement direction for the 2D motor.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Input, Movement",
         CapabilityPath = "Core Setup/Input/Sprite2D Motor Input Adapter",
@@ -27,6 +30,7 @@ namespace NeonBlack.Gameplay.Modules.Input
         Tags = new[] { "capability:Input", "capability:Movement", "runtime:CharacterPawnGameplay", "axiom:Dimensions2D" },
         Selectable = false
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Modules/Input/Sprite2D/Motor Input Adapter")]
 public class Motor2DInputAdapter : PlayerInputHandler
 {

@@ -12,10 +12,6 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Arcade2D
 {
     public partial class ArcadeGameFlowController
     {
-        [Header("Standalone Compatibility")]
-        [SerializeField, Tooltip("Optional explicit 2D controller list for standalone scenes that do not use participant spawning. Participant-spawned scenes should leave this empty and use the roster.")]
-        private Motor2D[] playerControllers;
-
         private readonly List<Motor2D> _trackedPlayerControllers = new List<Motor2D>(8);
         private readonly Dictionary<Motor2D, Vector3> _playerStartPositions = new Dictionary<Motor2D, Vector3>();
         private Motor2D _primaryPlayerController;
@@ -51,17 +47,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Arcade2D
         private void RefreshTrackedPlayers(bool includeInactive)
         {
             _trackedPlayerControllers.Clear();
-
-            if (playerControllers != null && playerControllers.Length > 0)
-            {
-                for (int i = 0; i < playerControllers.Length; i++)
-                    RegisterTrackedPlayer(playerControllers[i], includeInactive);
-            }
-            else
-            {
-                RegisterRosterPlayers(includeInactive);
-            }
-
+            RegisterRosterPlayers(includeInactive);
             _primaryPlayerController = _trackedPlayerControllers.Count > 0 ? _trackedPlayerControllers[0] : null;
         }
 

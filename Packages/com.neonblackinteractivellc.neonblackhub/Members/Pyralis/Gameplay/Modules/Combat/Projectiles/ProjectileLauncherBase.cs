@@ -3,10 +3,13 @@ using NeonBlack.Gameplay.Data.Definitions.Combat;
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Ranged Flow",
         CapabilityPath = "Combat/Projectiles/Projectile Launcher Base",
@@ -21,6 +24,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "A configured launcher spawns projectile commands and routes impact feedback." },
         Tags = new[] { "capability:RangedFlow" }
     )]
+#endif
     public abstract class ProjectileLauncherBase : MonoBehaviour
     {
         [Header("Prefab Delivery")]

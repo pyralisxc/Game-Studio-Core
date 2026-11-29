@@ -4,8 +4,7 @@
     "NeonBlack.Gameplay.Core",
     "NeonBlack.Gameplay.Data",
     "Unity.InputSystem",
-    "Unity.Netcode.Runtime",
-    "Pys.Authoring.Contracts"
+    "Unity.Netcode.Runtime"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

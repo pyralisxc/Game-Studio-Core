@@ -5,7 +5,9 @@ using NeonBlack.Gameplay.Data.Participants;
 using UnityEngine;
 using UnityEngine.Events;
 using VContainer;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.Camera.Zones
 {
@@ -13,6 +15,7 @@ namespace NeonBlack.Gameplay.Presentation.Camera.Zones
 /// Trigger volume that switches the CinemachineCameraRigController to a chosen
 /// CameraRigProfile when the player enters.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Camera, Puzzle",
         CapabilityPath = "World & Meta/Camera/Camera Zone",
@@ -29,6 +32,7 @@ namespace NeonBlack.Gameplay.Presentation.Camera.Zones
         SuccessChecks = new[] { "Enter the trigger volume with a Player-tagged object and verify the camera switches profiles." },
         Tags = new[] { "capability:Camera", "capability:Puzzle" }
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Camera/Camera Zone 3D")]
 [RequireComponent(typeof(BoxCollider))]
 public partial class CameraZone : MonoBehaviour

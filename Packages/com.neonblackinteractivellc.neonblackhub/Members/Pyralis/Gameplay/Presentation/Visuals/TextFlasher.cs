@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Data.Presentation;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 using TMPro;
 using UnityEngine;
 
@@ -13,6 +15,7 @@ namespace NeonBlack.Gameplay.Presentation.Visuals
 /// Drives TMP_Text.color directly, which reflects alpha, works with standard SDF materials,
 /// and avoids material-instance mutation issues from driving _FaceColor directly.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "V F X",
         CapabilityPath = "Presentation/Feedback/Text Flasher",
@@ -28,6 +31,7 @@ namespace NeonBlack.Gameplay.Presentation.Visuals
         SuccessChecks = new[] { "Assign a FlashEffectProfile and call Play() or PlayOneShot() from the owning gameplay script." },
         Tags = new[] { "capability:VFX" }
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Visuals/Text Flasher")]
 public class TextFlasher : MonoBehaviour, IVisualFlashPlayer
 {

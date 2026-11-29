@@ -2,11 +2,14 @@ using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Enemies
 {
     [AddComponentMenu("NeonBlack/Gameplay/Enemies/Enemy Reaction Component")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "enemy.reaction.component",
         Category = "Combat",
@@ -25,6 +28,7 @@ namespace NeonBlack.Gameplay.Modules.Enemies
         Tags = new[] { "capability:Combat", "lane:Enemy" },
         Selectable = false
     )]
+#endif
     public partial class EnemyReactionComponent : GameplayTickBehaviour, IEnemyReactionState
 {
         [SerializeField] private EnemyReactionProfile reactionProfile;

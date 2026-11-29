@@ -2,13 +2,16 @@ using System;
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Combat
 {
     /// <summary>
     /// Authored ordered combo or action chain for one neutral combat lane.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Combat Sequence Definition",
@@ -19,6 +22,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Combat
         SuccessChecks = new[] { "Verify the actor performs the sequence of animations and attacks in order." },
         Tags = new[] { "capability:Combat", "runtime:Combat" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Combat/Combat Sequence Definition", fileName = "CombatSequenceDefinition")]
     public class CombatSequenceDefinition : ScriptableObject, IRuntimeValidationProvider
     {

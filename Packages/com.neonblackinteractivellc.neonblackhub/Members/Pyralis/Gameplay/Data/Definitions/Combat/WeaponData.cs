@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Weapon Data",
@@ -15,6 +18,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Combat
         SuccessChecks = new[] { "Assign to a Pawn or Enemy and verify attacks trigger animations and deal damage." },
         Tags = new[] { "capability:Combat", "runtime:Combat" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Combat/Weapon Data", fileName = "NewWeapon")]
     public class WeaponData : ScriptableObject, IRuntimeValidationProvider
     {

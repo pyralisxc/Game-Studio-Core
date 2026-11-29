@@ -1,6 +1,6 @@
 param(
     [string]$ProjectPath = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path,
-    [string]$UnityExe = "C:\Program Files\Unity\Hub\Editor\6000.4.0f1\Editor\Unity.exe",
+    [string]$UnityExe = $env:UNITY_EDITOR_PATH,
     [ValidateSet("Smoke", "Authoring", "Checkpoint", "Full")]
     [string]$Phase = "Full",
     [int]$TimeoutMinutes = 15,
@@ -424,6 +424,10 @@ $unityResults = @()
 $layoutGuard = $null
 try {
     if (!$SkipUnity) {
+        if ([string]::IsNullOrWhiteSpace($UnityExe)) {
+            throw "Set UNITY_EDITOR_PATH or pass -UnityExe to a Unity 6000.6.10f1 editor executable."
+        }
+
         $layoutGuard = Suspend-UnityVersionControlLayout -ProjectPath $ProjectPath
         foreach ($platform in $unityTestPlatforms) {
             $unityResults += Invoke-UnityTestRun -Platform $platform -ProjectPath $ProjectPath -UnityExe $UnityExe -LogDirectory $logDirectory -TimeoutMinutes $TimeoutMinutes

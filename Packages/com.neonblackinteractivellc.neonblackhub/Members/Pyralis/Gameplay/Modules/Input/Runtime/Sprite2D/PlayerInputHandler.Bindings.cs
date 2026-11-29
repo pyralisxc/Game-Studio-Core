@@ -8,33 +8,6 @@ namespace NeonBlack.Gameplay.Modules.Input
 {
     public partial class PlayerInputHandler
     {
-        public void SetInputActions(InputActionAsset inputActions, bool rebindActions = true)
-        {
-            SetInputActions(inputActions, _inputProfile, rebindActions);
-        }
-
-        public void SetInputActions(InputActionAsset inputActions, InputProfile inputProfile, bool rebindActions = true)
-        {
-            if (inputActions == null)
-                return;
-
-            _playerInput ??= GetComponent<PlayerInput>();
-
-            if (rebindActions)
-                DisableAndUnsubscribeActions();
-
-            _inputActions = inputActions;
-            _inputProfile = inputProfile;
-            if (_playerInput != null && _playerInput.actions == null)
-                _playerInput.actions = inputActions;
-
-            if (!BindActions())
-                return;
-
-            if (isActiveAndEnabled && rebindActions)
-                EnableAndSubscribeActions();
-        }
-
         private void EnableAndSubscribeActions()
         {
             _moveAction?.Enable();
@@ -92,26 +65,24 @@ namespace NeonBlack.Gameplay.Modules.Input
         public void ApplyInputProfile(PawnProfileApplicationContext context, InputProfile inputProfile)
         {
             _receivedParticipantInputProfile = true;
+            _playerInput ??= GetComponent<PlayerInput>();
 
             if (inputProfile == null)
             {
+                _inputProfile = null;
+                DisableAndUnsubscribeActions();
+                ClearBoundActions();
                 ReportMissingInputActionsIfNeeded();
                 return;
             }
 
             _movementInputReceiver ??= GetComponent<IActorMovementInputReceiver2D>();
-            _playerInput ??= GetComponent<PlayerInput>();
             inputProfile.Sanitize();
             _inputProfile = inputProfile;
-            InputActionAsset runtimeActions = ResolveRuntimeInputActions(inputProfile);
-            if (runtimeActions != null)
-                SetInputActions(runtimeActions, inputProfile);
-            else if (_inputActions != null)
-                BindActions();
-            else
+            ParticipantInputProfileUtility.ApplyToPlayerInput(_playerInput, inputProfile);
+            if (!BindActions())
                 ReportMissingInputActionsIfNeeded();
 
-            ParticipantInputProfileUtility.ApplyToPlayerInput(_playerInput, inputProfile);
             _gamepadEnabled = inputProfile.supportsGamepad;
             _editorKeyboardInput = inputProfile.supportsKeyboardMouse;
             _joystickEnabled = inputProfile.touchFriendly;
@@ -124,15 +95,16 @@ namespace NeonBlack.Gameplay.Modules.Input
             if (_playerInput != null && _playerInput.actions != null)
                 return _playerInput.actions;
 
-            if (_inputActions != null)
-                return _inputActions;
-
             return inputProfile != null ? inputProfile.actions : null;
         }
 
         private bool BindActions()
         {
-            InputActionMap actionMap = ParticipantInputProfileUtility.FindGameplayActionMap(_inputActions, _inputProfile);
+            DisableAndUnsubscribeActions();
+            ClearBoundActions();
+
+            InputActionAsset runtimeActions = ResolveRuntimeInputActions(_inputProfile);
+            InputActionMap actionMap = ParticipantInputProfileUtility.FindGameplayActionMap(runtimeActions, _inputProfile);
             if (actionMap == null)
             {
                 string mapName = _inputProfile != null && !string.IsNullOrWhiteSpace(_inputProfile.primaryActionMap)
@@ -173,28 +145,32 @@ namespace NeonBlack.Gameplay.Modules.Input
             if (_blockAction == null && ParticipantInputProfileUtility.HasRequiredBinding(_inputProfile, GameplayInputActionRole.Block))
                 ParticipantInputProfileUtility.LogMissingAction(this, nameof(PlayerInputHandler), _inputProfile, "Block", blockActionName);
 
+            if (isActiveAndEnabled)
+                EnableAndSubscribeActions();
+
             return true;
+        }
+
+        private void ClearBoundActions()
+        {
+            _moveAction = null;
+            _jumpAction = null;
+            _dashAction = null;
+            _attackAction = null;
+            _kickAction = null;
+            _interactAction = null;
+            _blockAction = null;
         }
 
         private void ReportMissingInputActionsIfNeeded()
         {
-            if (_inputActions != null || _loggedMissingInputActions)
-                return;
-
-            if (ShouldWaitForParticipantInputProfile())
+            if (!_receivedParticipantInputProfile ||
+                (_inputProfile != null && _inputProfile.actions != null) ||
+                _loggedMissingInputActions)
                 return;
 
             _loggedMissingInputActions = true;
-            Debug.LogWarning("[PlayerInputHandler] No InputActionAsset is assigned yet. For participant-spawned pawns, assign Actions on the controlling ParticipantDefinition InputProfile; direct scene pawns can assign Actions on PlayerInput.", this);
-        }
-
-        private bool ShouldWaitForParticipantInputProfile()
-        {
-            if (_receivedParticipantInputProfile)
-                return false;
-
-            IPawnParticipantStateReader participantState = GetComponentInParent<IPawnParticipantStateReader>();
-            return participantState != null && participantState.Participant == null;
+            Debug.LogWarning("[PlayerInputHandler] The controlling ParticipantDefinition InputProfile has no InputActionAsset assigned.", this);
         }
     }
 }

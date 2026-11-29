@@ -5,7 +5,9 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Types.Input;
 using NeonBlack.Gameplay.Data.Participants;
 using NeonBlack.Gameplay.Modules.Character;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Character
 {
@@ -19,27 +21,23 @@ namespace NeonBlack.Gameplay.Modules.Character
     ///
     /// Setup:
     ///    Attach on the same root as <see cref="Motor3D"/>.
-    ///    Assign the InputSystem_Actions.inputactions asset, or let the session
-    ///     configure it at runtime from the participant's <see cref="InputProfile"/>.
+    ///    Assign an <see cref="InputProfile"/> to the controlling participant.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Input",
         CapabilityPath = "Input/Pawn/Pawn3D Input Module",
         Surface = AuthoringSurface.Goal,
         Summary = "Translates Unity Input System actions into Pawn-readable FrameInput data.",
         DocumentationUrl = "https://docs.neonblack.com/pyralis/input",
-        RequiredFields = new[] { nameof(inputActions) },
-        SetupSteps = new[] { "Attach to the same root as Motor3D.", "Assign an InputActionAsset." },
-        SuccessChecks = new[] { "Verify movement and actions respond in Play Mode with the assigned Input Asset." },
+        SetupSteps = new[] { "Attach to the same root as Motor3D.", "Assign an InputProfile to the controlling ParticipantDefinition." },
+        SuccessChecks = new[] { "Verify movement and actions respond in Play Mode using the participant's InputProfile." },
         Tags = new[] { "capability:Input", "axiom:Realtime", "axiom:Dimensions3D" }
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Modules/Character/Rigged3D/Pawn 3D Input Module")]
     public sealed class Pawn3DInputModule : MonoBehaviour, IPawnInputModule
     {
-        [Header("Input")]
-        [Tooltip("Drag the InputSystem_Actions.inputactions asset here.")]
-        [SerializeField] private InputActionAsset inputActions;
-
         //  Bound actions  //
         private InputActionMap _playerMap;
         private InputAction    _moveAction;
@@ -80,7 +78,6 @@ namespace NeonBlack.Gameplay.Modules.Character
         private void Awake()
         {
             _playerInput = GetComponent<PlayerInput>();
-            BindActions();
         }
 
         private void OnEnable()
@@ -105,6 +102,11 @@ namespace NeonBlack.Gameplay.Modules.Character
                 _playerMap?.Disable();
                 IsBound = false;
             }
+
+            ClearBoundActions();
+
+            if (_inputProfile == null)
+                return;
 
             InputActionAsset asset = ResolveAsset();
             if (asset == null)
@@ -172,17 +174,29 @@ namespace NeonBlack.Gameplay.Modules.Character
         private InputActionAsset ResolveAsset()
         {
             _playerInput ??= GetComponent<PlayerInput>();
-            
-            // Priority 1: PlayerInput. This is critical for local multi-device isolation.
-            // When PlayerInput is used, Unity creates a per-user instance of the asset.
-            if (_playerInput != null && _playerInput.actions != null) 
-                return _playerInput.actions;
-                
-            // Priority 2: Local inspector override (mostly for testing/special cases).
-            if (inputActions != null) 
-                return inputActions;
 
-            return null;
+            if (_playerInput != null && _playerInput.actions != null)
+                return _playerInput.actions;
+
+            return _inputProfile != null ? _inputProfile.actions : null;
+        }
+
+        private void ClearBoundActions()
+        {
+            _playerMap = null;
+            _moveAction = null;
+            _lookAction = null;
+            _jumpAction = null;
+            _attackAction = null;
+            _kickAction = null;
+            _interactAction = null;
+            _sprintAction = null;
+            _crouchAction = null;
+            _previousAction = null;
+            _nextAction = null;
+            _rollAction = null;
+            _blockAction = null;
+            _lookAroundAction = null;
         }
 
         private void LogMissingRequiredAction(string actionRole, string actionName, InputAction action)
@@ -286,27 +300,13 @@ namespace NeonBlack.Gameplay.Modules.Character
         private void OnNext(InputAction.CallbackContext _)               => _weaponCycleDelta   = +1;
 
         //  Public API  //
-        /// <summary>Swap the raw InputActionAsset at runtime.</summary>
-        public void SetInputActions(InputActionAsset actions, bool overrideExisting = true)
-        {
-            if (actions == null) return;
-            if (!overrideExisting && inputActions != null) return;
-            inputActions = actions;
-            BindActions();
-        }
-
         public void ApplyInputProfile(PawnProfileApplicationContext context, InputProfile profile)
         {
-            if (profile == null)
-                return;
-
             _playerInput ??= GetComponent<PlayerInput>();
-            profile.Sanitize();
             _inputProfile = profile;
-            InputActionAsset runtimeActions = ResolveAsset();
-            if (runtimeActions != null)
-                SetInputActions(runtimeActions);
-
+            if (profile == null)
+                Debug.LogWarning("[Pawn3DInputModule] The controlling ParticipantDefinition has no InputProfile.", this);
+            profile?.Sanitize();
             ParticipantInputProfileUtility.ApplyToPlayerInput(_playerInput, profile);
             BindActions();
         }

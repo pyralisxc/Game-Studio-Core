@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat, Input",
         CapabilityPath = "Combat/Actions/Guard Input Adapter 2D",
@@ -18,6 +21,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "Verify the guard feature activates when the guard input is triggered." },
         Tags = new[] { "capability:Combat", "capability:Input" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Modules/Combat/Pawn/Sprite2D/Actor Guard Input Bridge 2D")]
     public class GuardInputAdapter2D : MonoBehaviour, IActorGuardInputReceiver2D, IRuntimeValidationProvider
     {

@@ -2,10 +2,13 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Participants;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Feedback.UI
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "U I",
         CapabilityPath = "UI/HUD/Participant Health Hud Binder",
@@ -15,6 +18,7 @@ namespace NeonBlack.Gameplay.Modules.Feedback.UI
         SuccessChecks = new[] { "The health bar updates when the tracked participant takes damage." },
         Tags = new[] { "capability:UI" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Feedback/UI/Participant Health HUD Binder")]
     public class ParticipantHealthHudBinder : MonoBehaviour, IRuntimeValidationProvider
     {

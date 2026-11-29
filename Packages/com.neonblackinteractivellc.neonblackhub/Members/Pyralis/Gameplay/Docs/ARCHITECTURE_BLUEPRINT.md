@@ -33,9 +33,9 @@ The shared-core startup path is built from these concrete building blocks:
 - `InputProfile`
 - `SettingsProfile`
 - module-owned component/profile capabilities and pawn-module interfaces
-- PYS Authoring discovery for `Pys.Authoring.Contracts.AuthoringContractAttribute` metadata
+- PYS Authoring discovery for gameplay contract metadata (temporarily gated; see the Gameplay README)
 
-New gameplay work should extend this Inspector-driven shared-core startup path and expose authoring evidence through PYS contracts or validation providers.
+New gameplay work should extend this Inspector-driven shared-core startup path and expose authoring evidence through PYS contracts or validation providers when the external integration is restored.
 
 `SessionStateService` is the shared gameplay-active state owner. Feature systems that need to know whether gameplay is running should consume `IGameplayStateReader`. Mode-specific flow orchestrators, such as the 2D `ArcadeGameFlowController`, should expose their own flow contract for panels, scoring, and arcade transitions, then drive the shared session phase rather than implementing a second gameplay-state source.
 
@@ -118,7 +118,7 @@ Inspectors should stay tactical. They can show local field integrity, local vali
 
 ### 3.5. Feature Contracts Own Feature Setup Truth
 
-Reusable module components and profiles declare their authoring requirements on the owning feature type with `Pys.Authoring.Contracts.AuthoringContractAttribute`. PYS Authoring discovers those attributes reflectively. Central authoring code lives in `com.pys.authoring`; NeonBlack Gameplay should not maintain parallel switch statements or manual lists for feature-specific profile, lane, action, runtime-interface, or proof rules.
+Reusable module components and profiles declare their authoring requirements on the owning feature type with `AuthoringContractAttribute`. PYS Authoring discovers those attributes reflectively when its external package is available. The metadata is temporarily gated behind `NEONBLACK_ENABLE_PYS_AUTHORING`; see the Gameplay README before restoring PYS integration. Central authoring code lives in `com.pys.authoring`; NeonBlack Gameplay should not maintain parallel switch statements or manual lists for feature-specific profile, lane, action, runtime-interface, or proof rules.
 
 A complete capability contract names:
 
@@ -143,7 +143,7 @@ For the 3D brawler, `Motor3D` is the composition root. It coordinates focused si
 
 For the 2D stack, `Motor2D` is the shared 2D pawn motor surface. Focused ownership lives in `Motor2DInputAdapter`, `PlayerInputHandler`, `PawnCombatBehaviour2D`, `Pawn2DMovementComponent`, and `Pawn2DPresentationComponent`. `Motor2D` exposes neutral runtime state through `IActorMotionStateReader`, `IActorHazardImpactTarget`, facing, reaction, and movement modifier contracts so scoring, hazards, presentation, and other modules do not need to import Character internals. `PawnCombatBehaviour2D` uses the shared `PawnComboProcessor` for combo state while keeping 2D hitbox/projectile application local. `Pawn2DMovementComponent` currently keeps one beginner-facing component while naming its two internal lanes: top-down/no-gravity uses a Kinematic Rigidbody2D, and side-view/gravity uses a Dynamic Rigidbody2D. `Pawn2DPresentationComponent` follows the same facade rule: sprite facing/tint, animation signals, deformation, and feedback audio are named internal lanes until a route earns separate presenter scripts.
 
-`Motor2DInputAdapter` is the supported Add Component surface for new player-controlled 2D pawns. `PlayerInputHandler` remains the lower-level reader behind that route and is only a direct setup surface for custom input experiments.
+`Motor2DInputAdapter` is the supported Add Component surface for player-controlled 2D pawns. `PlayerInputHandler` is its lower-level reader, not a separate setup route. Both 2D and 3D pawn input modules receive their actions from the controlling participant's `InputProfile`; do not assign Input Action assets directly to pawn input components.
 
 Shared pawn contracts live with the narrowest stable owner. Profile-application handoff contracts such as `IPawnInputModule`, `IPawnCombatModule`, `IPawnTraversalModule`, and `IActorTraversalFeature` live under `Data.Participants` because `PawnRoot` and sibling components apply authored participant/pawn profile data through them. Traversal-facing movement state also lives behind the Data-owned `IPawnTraversalMovementController` seam because traversal needs profile-backed movement coordination without importing Character. Traversal owns `Pawn3DTraversalComponent` and concrete climb/ledge/hop behavior. Combat owns the concrete pawn combat components, consumes `IActorCombatMovementState` for pawn-facing motor state, and exposes `IActorCombatMovementInfluence` when movement needs combat timing or multipliers. Presentation owns `PawnCameraTarget` and camera rigs, because those are camera-routing surfaces rather than character logic. This keeps Character, Combat, Traversal, and Presentation independently navigable while still allowing a prefab to compose them as siblings.
 

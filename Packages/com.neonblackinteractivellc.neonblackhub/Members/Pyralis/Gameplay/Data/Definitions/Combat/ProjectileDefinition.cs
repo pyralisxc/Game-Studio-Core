@@ -3,10 +3,13 @@ using System;
 using NeonBlack.Gameplay.Core.Actions;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Projectiles/Projectile Definition",
@@ -17,6 +20,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Combat
         RoleTags = new[] { "IntentRouteEssential", "CombatDefinitionRouteSupport" },
         Tags = new[] { "capability:Combat", "runtime:GunsProjectiles", "runtime:Combat" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Combat/Projectile Definition", fileName = "ProjectileDefinition")]
     public class ProjectileDefinition : ScriptableObject, IRuntimeValidationProvider
     {

@@ -3,11 +3,14 @@ using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Data.Interactions;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Interaction
 {
     [AddComponentMenu("NeonBlack/Gameplay/Interaction/Actor Interaction Component")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.actor.interaction",
         Category = "Puzzle, Input",
@@ -27,6 +30,7 @@ namespace NeonBlack.Gameplay.Modules.Interaction
         Tags = new[] { "capability:Puzzle", "capability:Input", "lane:Interaction" },
         Selectable = false
     )]
+#endif
     public class ActorInteractionComponent : GameplayTickBehaviour, IActorInteractionRequestReceiver
     {
         [SerializeField] private InteractionProfile interactionProfile;

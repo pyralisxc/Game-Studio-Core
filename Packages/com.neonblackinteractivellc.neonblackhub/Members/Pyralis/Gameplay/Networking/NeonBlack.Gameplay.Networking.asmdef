@@ -6,8 +6,7 @@
     "NeonBlack.Gameplay.Data",
     "NeonBlack.Gameplay.Glue",
     "Unity.Netcode.Runtime",
-    "Unity.InputSystem",
-    "Pys.Authoring.Contracts"
+    "Unity.InputSystem"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

@@ -1,13 +1,16 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Rules
 {
     /// <summary>
     /// Designer-authored phase within a turn.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Tabletop, Turn Based",
         CapabilityPath = "Tabletop/Board/Phase Definition",
@@ -17,6 +20,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Rules
         SuccessChecks = new[] { "Verify that the phase allows or restricts actions as defined." },
         Tags = new[] { "capability:Tabletop", "capability:TurnBased", "runtime:BoardCardTabletop" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Rules/Phase Definition", fileName = "PhaseDefinition", order = -60)]
     public class PhaseDefinition : ScriptableObject, IRuntimeValidationProvider
     {

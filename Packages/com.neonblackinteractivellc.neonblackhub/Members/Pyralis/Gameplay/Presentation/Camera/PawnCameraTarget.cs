@@ -1,9 +1,12 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.Camera
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "camera.pawn-target",
         Category = "Camera",
@@ -23,6 +26,7 @@ namespace NeonBlack.Gameplay.Presentation.Camera
         Tags = new[] { "capability:Camera" },
         Selectable = false
     )]
+#endif
     [DisallowMultipleComponent]
     [AddComponentMenu("NeonBlack/Gameplay/Pawn Camera Target")]
     public sealed class PawnCameraTarget : MonoBehaviour

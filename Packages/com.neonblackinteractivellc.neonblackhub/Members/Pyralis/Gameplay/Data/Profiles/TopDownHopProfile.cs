@@ -1,6 +1,8 @@
 using UnityEngine;
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
@@ -8,6 +10,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
     /// Tuning for top-down or isometric hop actions where the actor remains on the map plane
     /// while its visual presentation lifts on an arc.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Movement, Traversal",
         CapabilityPath = "Movement/Traversal/FakeGravityJump",
@@ -20,6 +23,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Movement", "capability:Traversal", "runtime:CharacterPawnGameplay", "axiom:Dimensions2D", "axiom:GravityNone", "axiom:Realtime" },
         Selectable = false
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Profiles/Top Down Hop Profile", fileName = "TopDownHopProfile")]
 public class TopDownHopProfile : ScriptableObject
 {

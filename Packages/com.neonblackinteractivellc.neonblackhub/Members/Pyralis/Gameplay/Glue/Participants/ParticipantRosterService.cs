@@ -7,7 +7,9 @@ using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using VContainer;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.Participants
 {
@@ -15,6 +17,7 @@ namespace NeonBlack.Gameplay.Glue.Participants
     /// Authoritative runtime roster of participants. Also exposes a default
     /// participant through IPlayerProvider for systems that need a single focus handle.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Session",
         CapabilityPath = "Core Setup/Participants/Participant Roster Service",
@@ -32,6 +35,7 @@ namespace NeonBlack.Gameplay.Glue.Participants
         RoleTags = new[] { "IntentRouteEssential", "ParticipantRouteSupport" },
         Tags = new[] { "capability:Session", "runtime:PlatformCore" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Setup/Participant Roster Service")]
     public class ParticipantRosterService : MonoBehaviour, IParticipantRoster, IPlayerProvider, IRuntimeValidationProvider
     {

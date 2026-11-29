@@ -4,13 +4,16 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using System.Collections.Generic;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions
 {
     /// <summary>
     /// Primary authored definition for a controllable or simulated pawn.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "pawn.definition",
         Category = "Movement, Combat",
@@ -30,6 +33,7 @@ namespace NeonBlack.Gameplay.Data.Definitions
         RoleTags = new[] { "PawnDefinition", "PawnPrefab", "ActorBody" },
         Tags = new[] { "capability:Movement", "capability:Combat", "runtime:CharacterPawnGameplay", "runtime:Combat", "lane:Entity", "priority:Primary" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Definitions/Pawn Definition", fileName = "PawnDefinition", order = 30)]
     public class PawnDefinition : ScriptableObject, IRuntimeValidationProvider
     {

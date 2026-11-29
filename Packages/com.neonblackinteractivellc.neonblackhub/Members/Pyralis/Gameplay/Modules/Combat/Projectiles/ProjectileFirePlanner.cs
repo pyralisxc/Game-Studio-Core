@@ -3,10 +3,13 @@ using NeonBlack.Gameplay.Data.Definitions.Combat;
 using System;
 using NeonBlack.Gameplay.Core.Actions;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "proof.custom-object-effect",
         Category = "Ranged Flow",
@@ -17,6 +20,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "Fire mode settings produce the expected projectile command pattern." },
         Tags = new[] { "capability:RangedFlow" }
     )]
+#endif
     public static class ProjectileFirePlanner
     {
         public static ProjectileSpawnCommand[] BuildCommands(ProjectileFireRequest request)

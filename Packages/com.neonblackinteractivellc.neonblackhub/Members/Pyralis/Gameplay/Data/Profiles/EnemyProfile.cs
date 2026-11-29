@@ -4,10 +4,13 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using System.Collections.Generic;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Enemy Profile",
@@ -20,6 +23,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Combat", "runtime:Combat" },
         Selectable = false
     )]
+#endif
 [CreateAssetMenu(menuName = "NeonBlack/Profiles/Enemy Profile", fileName = "EnemyProfile")]
     public class EnemyProfile : ScriptableObject, IRuntimeValidationProvider
     {

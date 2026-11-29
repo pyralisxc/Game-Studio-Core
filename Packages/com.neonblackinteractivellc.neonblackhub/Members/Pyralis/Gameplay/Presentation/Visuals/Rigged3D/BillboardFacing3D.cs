@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.Visuals
 {
@@ -9,6 +11,7 @@ namespace NeonBlack.Gameplay.Presentation.Visuals
 /// Reusable 3D presentation helper for camera-facing sprites and left/right mirroring.
 /// This component owns visual orientation only; gameplay movement and hitbox logic stay elsewhere.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Animation",
         CapabilityPath = "Presentation/Feedback/Billboard Facing3D",
@@ -24,6 +27,7 @@ namespace NeonBlack.Gameplay.Presentation.Visuals
         SuccessChecks = new[] { "Move the camera and verify the object rotates to face it." },
         Tags = new[] { "capability:Animation", "axiom:Dimensions3D" }
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Runtime 3D/Presentation/Billboard Facing 3D")]
 public class BillboardFacing3D : MonoBehaviour, IRuntimeValidationProvider, IBillboardFacingController
 {

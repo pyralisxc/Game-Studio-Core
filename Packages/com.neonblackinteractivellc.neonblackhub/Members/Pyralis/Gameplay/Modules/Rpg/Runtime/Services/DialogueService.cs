@@ -2,10 +2,13 @@ using System;
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Rpg;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Rpg.Runtime
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Dialogue",
         CapabilityPath = "RPG/Dialogue/Dialogue Service",
@@ -23,6 +26,7 @@ namespace NeonBlack.Gameplay.Modules.Rpg.Runtime
         SuccessChecks = new[] { "A dialogue session starts and displays the correct starting node text." },
         Tags = new[] { "capability:Dialogue", "runtime:CharacterPawnGameplay", "axiom:Realtime", "axiom:TurnBased", "lane:RPG", "priority:Primary" }
     )]
+#endif
     public sealed class DialogueService : IDialogueService
 {
         private readonly IProgressionService _progression;

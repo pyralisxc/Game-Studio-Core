@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Puzzle, Inventory",
         CapabilityPath = "RPG/Inventory/Profiles/Pickup Profile",
@@ -16,6 +19,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Puzzle", "capability:Inventory", "runtime:CharacterPawnGameplay" },
         Selectable = false
     )]
+#endif
 [CreateAssetMenu(menuName = "NeonBlack/Profiles/Pickup Profile", fileName = "PickupProfile")]
     public class PickupProfile : ScriptableObject, IRuntimeValidationProvider
     {

@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Enums;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
@@ -15,6 +17,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
     /// <summary>
     /// Shared movement authoring profile for pawn composition.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Movement",
         CapabilityPath = "Movement/Traversal/Pawn Movement Profile",
@@ -27,6 +30,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Movement", "runtime:CharacterPawnGameplay", "lane:Movement", "priority:AuxiliaryDefault" },
         Selectable = false
     )]
+#endif
 [CreateAssetMenu(menuName = "NeonBlack/Profiles/Pawn Movement Profile", fileName = "PawnMovementProfile", order = -60)]
     public class PawnMovementProfile : ScriptableObject, IRuntimeValidationProvider
     {

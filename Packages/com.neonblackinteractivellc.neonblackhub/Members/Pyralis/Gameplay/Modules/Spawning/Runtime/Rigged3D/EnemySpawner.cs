@@ -3,13 +3,16 @@ using System.Collections;
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Spawning
 {
 /// <summary>
 /// Enemy spawner with two modes: Continuous and Waves.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Combat, Session",
         CapabilityPath = "Combat/Actions/Enemy Spawner",
@@ -20,6 +23,7 @@ namespace NeonBlack.Gameplay.Modules.Spawning
         SuccessChecks = new[] { "Verify that enemies are spawned according to the selected mode (Continuous/Waves)." },
         Tags = new[] { "capability:Combat", "capability:Session" }
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Spawning/Enemy Spawner")]
 public class EnemySpawner : MonoBehaviour, IEncounterSpawnSource
 {

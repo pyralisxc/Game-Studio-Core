@@ -1,6 +1,8 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Character
 {
@@ -10,6 +12,7 @@ namespace NeonBlack.Gameplay.Modules.Character
     /// so external systems (AI, network) can drive movement without knowing the
     /// concrete controller type.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Movement",
         Surface = AuthoringSurface.Goal,
@@ -19,6 +22,7 @@ namespace NeonBlack.Gameplay.Modules.Character
         SuccessChecks = new[] { "Call Move and verify the character's world position changes." },
         Tags = new[] { "capability:Movement", "axiom:Dimensions2D", "axiom:Dimensions3D" }
     )]
+#endif
 public interface IMovementModule
 {
         /// <summary>Current horizontal move speed in world-units per second.</summary>
