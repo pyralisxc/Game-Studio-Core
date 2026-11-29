@@ -1,5 +1,7 @@
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
 {
 
@@ -7,6 +9,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
 /// Lightweight static cross-scene contract for level selection.
 /// Set by MainMenuController before loading a game scene.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Setup",
         Surface = AuthoringSurface.Goal,
@@ -16,6 +19,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
         SuccessChecks = new[] { "Verify ChosenSceneName is set correctly in the destination scene's Start method." },
         Tags = new[] { "capability:Setup" }
     )]
+#endif
     public static class LevelSession
 {
     public static string ChosenSceneName { get; set; }

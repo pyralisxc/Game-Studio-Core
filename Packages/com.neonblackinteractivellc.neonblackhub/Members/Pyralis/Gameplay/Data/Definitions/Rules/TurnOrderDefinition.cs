@@ -2,13 +2,16 @@ using NeonBlack.Gameplay.Data.Tabletop;
 using NeonBlack.Gameplay.Core.Contracts;
 using System.Collections.Generic;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Rules
 {
     /// <summary>
     /// Designer-authored seat order and phase list for turn-based rules.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Tabletop, Turn Based",
         CapabilityPath = "Tabletop/Board/Turn Order Definition",
@@ -18,6 +21,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Rules
         SuccessChecks = new[] { "Verify the turn sequence in the Tabletop Board Grid Presenter." },
         Tags = new[] { "capability:Tabletop", "capability:TurnBased", "runtime:BoardCardTabletop" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Rules/Turn Order Definition", fileName = "TurnOrderDefinition", order = -70)]
     public class TurnOrderDefinition : ScriptableObject, IRuntimeValidationProvider
     {

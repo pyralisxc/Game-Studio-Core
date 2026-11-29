@@ -3,10 +3,13 @@ using NeonBlack.Gameplay.Data.Definitions.Combat;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Participants;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Pawn Combat Behaviour2D",
@@ -24,6 +27,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "Verify attacks trigger animations and hitboxes detect targets." },
         Tags = new[] { "capability:Combat", "axiom:Dimensions2D" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Modules/Combat/Pawn/Sprite2D/Pawn Combat Behaviour 2D")]
     public partial class PawnCombatBehaviour2D : GameplayTickBehaviour, IPawnCombatModule, IActorCombatRequestReceiver, ICombatActionStateReader, IActorCombatModifierReceiver, IRuntimeValidationProvider
     {

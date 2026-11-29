@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Data.Participants;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Hazards
 {
@@ -13,6 +15,7 @@ namespace NeonBlack.Gameplay.Modules.Hazards
     /// and spawn-shape responsibilities in smaller helpers.
     /// </summary>
     [AddComponentMenu("NeonBlack/Gameplay/Hazards/Arcade 2D Hazard Spawner")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat, Session",
         CapabilityPath = "Combat/Actions/Arcade 2D Hazard Spawner",
@@ -28,6 +31,7 @@ namespace NeonBlack.Gameplay.Modules.Hazards
         SuccessChecks = new[] { "Start the game and verify hazards begin spawning around the play area." },
         Tags = new[] { "capability:Combat", "capability:Session", "axiom:Dimensions2D" }
     )]
+#endif
     [DefaultExecutionOrder(-10)]
     public class HazardSpawner : MonoBehaviour, IRuntimeValidationProvider
     {

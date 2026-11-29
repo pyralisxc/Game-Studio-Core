@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using NeonBlack.Gameplay.Data.Rpg;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Rpg.Runtime
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.rpg.openzone",
         Category = "Session, Environment",
@@ -21,6 +24,7 @@ namespace NeonBlack.Gameplay.Modules.Rpg.Runtime
         SuccessChecks = new[] { "Verify that zone state (flags, pickups) is persisted after exiting and re-entering a zone." },
         Tags = new[] { "capability:Session", "capability:Environment", "runtime:PlatformCore", "lane:RPG" }
     )]
+#endif
     public sealed class RpgOpenZoneService
 {
         private readonly Dictionary<string, RpgZoneDefinition> _definitions = new Dictionary<string, RpgZoneDefinition>(StringComparer.Ordinal);

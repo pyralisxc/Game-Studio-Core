@@ -2,13 +2,16 @@ using System;
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Actions;
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Tabletop.Runtime
 {
     /// <summary>
     /// Tabletop-owned in-memory FIFO action queue for rules-driven board actions.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Tabletop",
         CapabilityPath = "Tabletop/Actions/Tabletop Action Queue Service",
@@ -21,6 +24,7 @@ namespace NeonBlack.Gameplay.Modules.Tabletop.Runtime
         Tags = new[] { "capability:Tabletop", "axiom:TurnBased" },
         Selectable = false
     )]
+#endif
     public sealed class TabletopActionQueueService : IActionQueueService
     {
         private readonly List<QueuedAction> _pendingActions;

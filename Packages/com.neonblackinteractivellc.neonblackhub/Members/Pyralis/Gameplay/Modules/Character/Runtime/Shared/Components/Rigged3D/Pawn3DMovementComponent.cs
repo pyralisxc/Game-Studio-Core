@@ -3,7 +3,9 @@ using NeonBlack.Gameplay.Core.Enums;
 using NeonBlack.Gameplay.Core.Types.Input;
 using NeonBlack.Gameplay.Data.Participants;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Character
 {
@@ -19,6 +21,7 @@ namespace NeonBlack.Gameplay.Modules.Character
     ///    Tune movement, jump, and gravity fields in the Inspector.
     ///    Assign the ground layer mask to match your terrain layer.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Movement",
         CapabilityPath = "Movement/Traversal/Pawn3D Movement Component",
@@ -29,6 +32,7 @@ namespace NeonBlack.Gameplay.Modules.Character
         SuccessChecks = new[] { "Verify the pawn can walk and jump in Play Mode." },
         Tags = new[] { "capability:Movement", "axiom:Realtime", "axiom:Dimensions3D" }
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Modules/Character/Rigged3D/Pawn 3D Movement Component")]
     [RequireComponent(typeof(CharacterController))]
     public sealed partial class Pawn3DMovementComponent : MonoBehaviour, IPawnMotor, IMovementModule, IPawnLocomotionStateReader, IPawnTraversalMovementController

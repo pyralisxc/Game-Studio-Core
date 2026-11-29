@@ -5,10 +5,13 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using NeonBlack.Gameplay.Presentation.Visuals;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.Animation
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Animation",
         CapabilityPath = "Presentation/Feedback/Actor Animation Driver",
@@ -28,6 +31,7 @@ namespace NeonBlack.Gameplay.Presentation.Animation
         Tags = new[] { "capability:Animation" },
         Selectable = false
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Animation/Actor Animation Driver")]
     public class ActorAnimationDriver : MonoBehaviour, IActorAnimationController, IPawnAnimationProfileReceiver, IActorCombatResultReceiver, IRuntimeValidationProvider
     {

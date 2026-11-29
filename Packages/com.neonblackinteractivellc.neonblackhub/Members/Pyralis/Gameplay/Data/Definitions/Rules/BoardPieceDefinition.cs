@@ -1,13 +1,16 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Rules
 {
     /// <summary>
     /// Designer-authored logical board piece identity.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Tabletop, Grid",
         CapabilityPath = "Tabletop/Board/Board Piece Definition",
@@ -18,6 +21,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Rules
         SuccessChecks = new[] { "Verify the piece is instantiated correctly on the board with either its assigned visual prefab or the presenter fallback." },
         Tags = new[] { "capability:Tabletop", "capability:Grid", "runtime:BoardCardTabletop" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Rules/Board Piece Definition", fileName = "BoardPieceDefinition", order = -90)]
     public class BoardPieceDefinition : ScriptableObject, IRuntimeValidationProvider
     {

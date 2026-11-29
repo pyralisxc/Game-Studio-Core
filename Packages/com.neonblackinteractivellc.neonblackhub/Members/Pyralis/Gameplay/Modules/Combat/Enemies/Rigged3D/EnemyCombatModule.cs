@@ -3,10 +3,13 @@ using NeonBlack.Gameplay.Data.Definitions.Combat;
 using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Enemy Combat Module",
@@ -17,6 +20,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "Verify enemy attacks when player is in range." },
         Tags = new[] { "capability:Combat" }
     )]
+#endif
     public partial class EnemyCombatModule : GameplayTickBehaviour, IActorCombatRequestReceiver, IActorCombatTacticalState, IActorCombatModifierReceiver, IEnemyCombatProfileReceiver
 {
         [Header("Combat Settings")]

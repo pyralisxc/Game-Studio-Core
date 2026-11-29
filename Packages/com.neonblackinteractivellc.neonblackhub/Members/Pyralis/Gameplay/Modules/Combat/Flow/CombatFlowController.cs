@@ -1,13 +1,16 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
     /// <summary>
     /// Coordinates group-level combat logic, such as attack tokens and group positioning.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Battle Manager",
@@ -18,6 +21,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "Verify that enemies request and return tokens when starting/finishing attacks." },
         Tags = new[] { "capability:Combat", "axiom:Realtime" }
     )]
+#endif
     public sealed class CombatFlowController : MonoBehaviour, IRuntimeValidationProvider
     {
         [Header("Attack Token Settings")]

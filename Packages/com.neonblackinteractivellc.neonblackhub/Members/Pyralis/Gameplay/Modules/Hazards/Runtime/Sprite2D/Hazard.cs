@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Participants;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Hazards
 {
@@ -36,6 +38,7 @@ namespace NeonBlack.Gameplay.Modules.Hazards
 /// from the root OR from child GameObjects. All are enabled / disabled together as a group.
 /// </summary>
 [AddComponentMenu("NeonBlack/Gameplay/Hazards/Arcade 2D Hazard Pattern")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Arcade 2D Hazard Pattern",
@@ -53,6 +56,7 @@ namespace NeonBlack.Gameplay.Modules.Hazards
         SuccessChecks = new[] { "Place a hazard in the scene and verify it executes its sequence (Slam, Crossing, etc.) on start." },
         Tags = new[] { "capability:Combat", "axiom:Dimensions2D" }
     )]
+#endif
 public partial class Hazard : GameplayTickBehaviour, IRuntimeValidationProvider
 {
     [Header("Child Renderers")]

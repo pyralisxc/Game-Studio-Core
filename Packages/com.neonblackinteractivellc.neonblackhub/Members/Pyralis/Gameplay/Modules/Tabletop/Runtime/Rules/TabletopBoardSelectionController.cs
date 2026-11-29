@@ -2,13 +2,16 @@ using NeonBlack.Gameplay.Core.Actions;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using NeonBlack.Gameplay.Data.Tabletop;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Tabletop.Runtime
 {
     /// <summary>
     /// Unity-facing bridge between a project-owned board presenter and queued board actions.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Tabletop",
         CapabilityPath = "Tabletop/Board/Tabletop Board Selection Controller",
@@ -18,6 +21,7 @@ namespace NeonBlack.Gameplay.Modules.Tabletop.Runtime
         SuccessChecks = new[] { "Selecting a piece and a destination enqueues and resolves a move action." },
         Tags = new[] { "capability:Tabletop" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Tabletop/Tabletop Board Selection Controller")]
     public sealed class TabletopBoardSelectionController : MonoBehaviour
     {

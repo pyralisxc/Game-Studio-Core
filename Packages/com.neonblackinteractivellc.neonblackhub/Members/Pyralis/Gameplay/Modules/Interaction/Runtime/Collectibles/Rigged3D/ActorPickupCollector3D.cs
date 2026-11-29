@@ -4,11 +4,14 @@ using NeonBlack.Gameplay.Core.Types.Animation;
 using NeonBlack.Gameplay.Data.Interactions;
 using NeonBlack.Gameplay.Data.Profiles;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Interaction
 {
     [AddComponentMenu("NeonBlack/Gameplay/Interaction/Collectibles/Actor Pickup Collector Feature 3D")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.actor.interaction.collectibles.3d",
         Category = "Inventory",
@@ -29,6 +32,7 @@ namespace NeonBlack.Gameplay.Modules.Interaction
         Tags = new[] { "capability:Inventory", "lane:Interaction" },
         Selectable = false
     )]
+#endif
     public class ActorPickupCollector3D : GameplayTickBehaviour, IActorInteractionHandler, IRuntimeValidationProvider
 {
         private const int BufferSize = 16;

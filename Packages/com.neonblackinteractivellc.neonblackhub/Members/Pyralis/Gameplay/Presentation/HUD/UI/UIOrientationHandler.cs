@@ -1,7 +1,9 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using UnityEngine.UI;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.HUD.UI
 {
@@ -9,6 +11,7 @@ namespace NeonBlack.Gameplay.Presentation.HUD.UI
     /// Repositions and resizes a UI element when the device rotates between portrait and landscape.
     /// Add this to any Canvas child that needs orientation-specific layout.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "U I",
         CapabilityPath = "UI/HUD/UI Orientation Handler",
@@ -24,6 +27,7 @@ namespace NeonBlack.Gameplay.Presentation.HUD.UI
         SuccessChecks = new[] { "Rotate the device/screen and verify the UI element repositions to the captured layout." },
         Tags = new[] { "capability:UI", "runtime:PlatformCore" }
     )]
+#endif
 [RequireComponent(typeof(RectTransform))]
     public class UIOrientationHandler : MonoBehaviour, IRuntimeValidationProvider
 {

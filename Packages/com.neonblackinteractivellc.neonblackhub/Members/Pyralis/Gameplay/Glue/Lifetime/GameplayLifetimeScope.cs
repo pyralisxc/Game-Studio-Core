@@ -21,7 +21,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using VContainer;
 using VContainer.Unity;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.Lifetime
 {
@@ -31,6 +33,7 @@ namespace NeonBlack.Gameplay.Glue.Lifetime
     /// </summary>
     [AddComponentMenu("NeonBlack/Gameplay/Setup/Pyralis Gameplay Lifetime Scope")]
     [DisallowMultipleComponent]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "lifetime.scope",
         Category = "Setup",
@@ -47,6 +50,7 @@ namespace NeonBlack.Gameplay.Glue.Lifetime
         RoleTags = new[] { "IntentRouteEssential", "CoreRouteAnchor" },
         Tags = new[] { "capability:Setup", "runtime:PlatformCore" }
     )]
+#endif
     public class GameplayLifetimeScope : LifetimeScope
     {
         private const string NetworkedSessionStateServiceTypeName = "NeonBlack.Gameplay.Networking.Participants.NetworkedSessionStateService, NeonBlack.Gameplay.Networking";

@@ -2,10 +2,13 @@ using System.Collections.Generic;
 using System.Linq;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Rpg
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Inventory",
         CapabilityPath = "RPG/Inventory/Definitions/Item Definition",
@@ -14,6 +17,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Rpg
         SuccessChecks = new[] { "Proof that the item can exist in an inventory and has correct display properties." },
         Tags = new[] { "capability:Inventory", "runtime:CharacterPawnGameplay", "lane:RPG" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/RPG/Item Definition", fileName = "ItemDefinition")]
     public class ItemDefinition : ScriptableObject, IRuntimeValidationProvider
     {

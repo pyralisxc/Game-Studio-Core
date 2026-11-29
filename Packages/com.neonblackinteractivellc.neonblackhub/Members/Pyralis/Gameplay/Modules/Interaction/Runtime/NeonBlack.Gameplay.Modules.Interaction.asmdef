@@ -2,8 +2,7 @@
   "name": "NeonBlack.Gameplay.Modules.Interaction",
   "references": [
     "NeonBlack.Gameplay.Core",
-    "NeonBlack.Gameplay.Data",
-    "Pys.Authoring.Contracts"
+    "NeonBlack.Gameplay.Data"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
 {
@@ -17,6 +19,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
     ///   5. Drag all LevelData assets into the LevelRegistry asset's Levels array.
     /// </summary>
     [CreateAssetMenu(menuName = "NeonBlack/Scene Flow/Level Data", fileName = "LevelData_New")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Setup, Environment",
         CapabilityPath = "Core Setup/Navigation/Level Data",
@@ -29,6 +32,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
         Tags = new[] { "capability:Setup", "capability:Environment", "runtime:PlatformCore" },
         Selectable = false
     )]
+#endif
     public class LevelData : ScriptableObject, IRuntimeValidationProvider
     {
         public IEnumerable<RuntimeValidationIssue> GetRuntimeValidationIssues()

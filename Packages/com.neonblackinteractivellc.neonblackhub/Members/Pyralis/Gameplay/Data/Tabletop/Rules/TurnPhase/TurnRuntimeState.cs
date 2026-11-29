@@ -1,7 +1,9 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using System;
 using System.Collections.Generic;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Tabletop
 {
@@ -9,6 +11,7 @@ namespace NeonBlack.Gameplay.Data.Tabletop
     /// Runtime cursor for seat-based turn order.
     /// </summary>
     [Serializable]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Turn Based",
         CapabilityPath = "Tabletop/Board/Turn Runtime State",
@@ -18,6 +21,7 @@ namespace NeonBlack.Gameplay.Data.Tabletop
         SuccessChecks = new[] { "Advancing the turn correctly moves the active seat index through the defined order." },
         Tags = new[] { "capability:TurnBased", "runtime:BoardCardTabletop" }
     )]
+#endif
 public sealed class TurnRuntimeState
     {
         private readonly int[] _seatOrder;

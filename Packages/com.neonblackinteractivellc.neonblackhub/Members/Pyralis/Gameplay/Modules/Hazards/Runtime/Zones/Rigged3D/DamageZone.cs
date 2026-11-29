@@ -3,7 +3,9 @@ using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Modules.Hazards;
 using UnityEngine;
 using UnityEngine.Events;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Hazards.Zones
 {
@@ -11,6 +13,7 @@ namespace NeonBlack.Gameplay.Modules.Hazards.Zones
     /// Trigger volume that repeatedly applies an authored hazard impact profile
     /// to overlapping actors.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat, Puzzle",
         CapabilityPath = "Combat/Actions/Damage Zone",
@@ -27,6 +30,7 @@ namespace NeonBlack.Gameplay.Modules.Hazards.Zones
         SuccessChecks = new[] { "Walk an actor into the zone and verify it takes repeated damage." },
         Tags = new[] { "capability:Combat", "capability:Puzzle", "axiom:Dimensions3D" }
     )]
+#endif
     [RequireComponent(typeof(BoxCollider))]
     public partial class DamageZone : GameplayTickBehaviour, IRuntimeValidationProvider
     {

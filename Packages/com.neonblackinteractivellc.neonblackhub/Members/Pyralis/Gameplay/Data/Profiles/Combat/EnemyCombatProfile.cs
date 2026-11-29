@@ -2,13 +2,16 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Data.Definitions.Combat;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
     /// <summary>
     /// Shared combat authoring profile for enemy attack selection and timing.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Enemy Combat Profile",
@@ -21,6 +24,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Combat", "runtime:Combat" },
         Selectable = false
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Profiles/Enemy Combat Profile", fileName = "EnemyCombatProfile")]
     public class EnemyCombatProfile : ScriptableObject, IRuntimeValidationProvider
     {

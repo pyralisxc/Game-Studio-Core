@@ -1,13 +1,16 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Hazards
 {
 /// <summary>
 /// A named catalogue of HazardData assets for quick designer access.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Hazard Data Catalog",
@@ -18,6 +21,7 @@ namespace NeonBlack.Gameplay.Modules.Hazards
         SuccessChecks = new[] { "Verify that hazards can be correctly looked up by name from this library." },
         Tags = new[] { "capability:Combat", "runtime:Combat" }
     )]
+#endif
 [CreateAssetMenu(fileName = "HazardDataCatalog", menuName = "NeonBlack/Hazards/Hazard Data Catalog")]
 public class HazardDataCatalog : ScriptableObject, IRuntimeValidationProvider
 {

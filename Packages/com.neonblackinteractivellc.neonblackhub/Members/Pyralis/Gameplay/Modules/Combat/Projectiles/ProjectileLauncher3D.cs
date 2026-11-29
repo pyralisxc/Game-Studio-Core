@@ -2,10 +2,13 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Data.Definitions.Combat;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Projectile Launcher3D",
@@ -16,6 +19,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "Fire a hitscan attack and verify it registers on a 3D HealthComponent." },
         Tags = new[] { "capability:Combat", "axiom:Realtime", "axiom:Dimensions3D" }
     )]
+#endif
     public sealed class ProjectileLauncher3D : ProjectileLauncherBase, IRuntimeValidationProvider
     {
         public IEnumerable<RuntimeValidationIssue> GetRuntimeValidationIssues()

@@ -4,13 +4,16 @@ using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
 {
     /// <summary>
     /// Scene navigation service that handles transitions with a runtime-owned fade canvas.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Setup",
         CapabilityPath = "Core Setup/Navigation/Scene Loader",
@@ -29,6 +32,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
         Tags = new[] { "capability:Setup" },
         Selectable = false
     )]
+#endif
     public class SceneLoader : MonoBehaviour, ISceneNavigator
     {
         [Header("Fade")]

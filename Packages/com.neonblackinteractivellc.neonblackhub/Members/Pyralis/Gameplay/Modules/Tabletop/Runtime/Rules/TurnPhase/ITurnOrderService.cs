@@ -1,12 +1,15 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Tabletop;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Tabletop.Runtime
 {
     /// <summary>
     /// Service boundary for turn-based features and UI.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Tabletop, Turn Based",
         Surface = AuthoringSurface.Goal,
@@ -16,6 +19,7 @@ namespace NeonBlack.Gameplay.Modules.Tabletop.Runtime
         SuccessChecks = new[] { "Verify that TryAdvanceTurn cycles the turn order correctly." },
         Tags = new[] { "capability:Tabletop", "capability:TurnBased", "axiom:TurnBased" }
     )]
+#endif
 public interface ITurnOrderService
 {
         TurnRuntimeState TurnState { get; }

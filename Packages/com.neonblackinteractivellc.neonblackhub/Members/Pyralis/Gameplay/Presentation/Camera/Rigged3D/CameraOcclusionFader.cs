@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.Camera
 {
@@ -9,6 +11,7 @@ namespace NeonBlack.Gameplay.Presentation.Camera
 /// Fades out renderers that occlude the line of sight between the camera
 /// and a tracked target. Attach to the same GameObject as your Main Camera.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Camera",
         CapabilityPath = "World & Meta/Camera/Camera Occlusion Fader",
@@ -24,6 +27,7 @@ namespace NeonBlack.Gameplay.Presentation.Camera
         SuccessChecks = new[] { "Walk the player behind world geometry and verify it fades out." },
         Tags = new[] { "capability:Camera" }
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Camera/Camera Occlusion Fader 3D")]
 public class CameraOcclusionFader : MonoBehaviour
 {

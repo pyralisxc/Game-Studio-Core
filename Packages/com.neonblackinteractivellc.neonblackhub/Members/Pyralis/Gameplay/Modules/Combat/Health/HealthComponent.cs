@@ -2,13 +2,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
     /// <summary>
     /// Universal health component - attach to any GameObject that can be damaged.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "combat.health-component",
         Category = "Combat State",
@@ -26,6 +29,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "Damage changes health state and raises configured feedback events." },
         Tags = new[] { "capability:CombatState", "axiom:Realtime", "lane:Combat", "priority:Primary" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Combat/Health Component")]
     public class HealthComponent : GameplayTickBehaviour, IActorHealthModifierReceiver, IActorHealthState, IActorDamageImmunityController, IRuntimeValidationProvider
     {

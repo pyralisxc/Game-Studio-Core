@@ -2,13 +2,16 @@ using System;
 using System.Collections;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.SceneServices
 {
     /// <summary>
     /// Runtime service for global time-scale effects such as hit pause.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Setup",
         CapabilityPath = "Core Setup/Runtime/Time Scale Service",
@@ -21,6 +24,7 @@ namespace NeonBlack.Gameplay.Glue.SceneServices
         Tags = new[] { "capability:Setup", "axiom:Realtime" },
         Selectable = false
     )]
+#endif
     public class TimeScaleService : MonoBehaviour, ITimeScaleService
     {
         private Coroutine _freezeCoroutine;

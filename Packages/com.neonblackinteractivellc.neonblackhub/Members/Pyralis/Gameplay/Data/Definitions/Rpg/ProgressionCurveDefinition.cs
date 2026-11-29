@@ -2,10 +2,13 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Data.Rpg;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Rpg
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.rpg.progression.curve",
         Category = "Stats",
@@ -15,6 +18,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Rpg
         SuccessChecks = new[] { "Proof that the curve correctly resolves levels from experience points." },
         Tags = new[] { "capability:Stats", "runtime:CharacterPawnGameplay", "lane:RPG" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/RPG/Progression Curve", fileName = "ProgressionCurveDefinition")]
     public class ProgressionCurveDefinition : ScriptableObject, IProgressionCurve, IRuntimeValidationProvider
     {

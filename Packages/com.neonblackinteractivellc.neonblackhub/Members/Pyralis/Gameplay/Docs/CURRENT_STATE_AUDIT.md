@@ -45,33 +45,33 @@ Participant topology is graph evidence, not networking vocabulary. `SessionDefin
 
 ## Current Authoring State
 
-NeonBlack Gameplay exposes setup evidence through the runtime-safe `Pys.Authoring.Contracts` assembly. The standalone `com.pys.authoring` package owns all authoring UI, graph, projection, export, vocabulary, and hygiene behavior. Game Studio Core consumes that package as an installed external package rather than embedding its source under this project.
+The external `com.pys.authoring` package is currently unavailable at the local path configured for this project. To keep gameplay compiling independently, gameplay-side authoring attributes and imports are gated behind `NEONBLACK_ENABLE_PYS_AUTHORING`, and package/assembly references are temporarily removed. Restore the package and assembly references before defining that symbol to resume PYS discovery.
 
 ```text
 Gameplay scripts/assets
-  -> PYS contract attributes and local validation providers
-    -> observed by com.pys.authoring outside the gameplay package
+  -> (temporarily gated) PYS contract attributes and local validation providers
+    -> observed by com.pys.authoring when the external package is restored
 ```
 
-NeonBlack Gameplay owns gameplay meaning and local evidence only:
+NeonBlack Gameplay continues to own gameplay meaning and local evidence:
 
-- runtime-safe `Pys.Authoring.Contracts.AuthoringContractAttribute` metadata on the scripts that own capability meaning
-- PYS validation providers where a script or asset owns semantic readiness
+- `AuthoringContractAttribute` metadata on the scripts that own capability meaning (currently gated)
+- local validation providers where a script or asset owns semantic readiness, which PYS can consume when restored
 - typed setup-flow metadata such as prerequisite stable IDs, route stage/order, setup domain, proof target, and native action kind on the contracts that form the route spine
 - Unity-native fields, components, interfaces, definitions, profiles, prefabs, and scene objects
 - tactical custom inspectors that edit local fields
 
-PYS owns the Authoring Window, graph compilation, projection packets, Hygiene/Facts lenses, tab rendering, JSON exports, and package vocabulary. Do not rebuild those owners inside the gameplay package, and do not add target-specific adapters around the PYS package. If a projection cannot express a gameplay setup concept, the fix belongs in the PYS package or in clearer gameplay contract/validation evidence.
+When installed, PYS owns the Authoring Window, graph compilation, projection packets, Hygiene/Facts lenses, tab rendering, JSON exports, and package vocabulary. Do not rebuild those owners inside the gameplay package, and do not add target-specific adapters around the PYS package. If a projection cannot express a gameplay setup concept, the fix belongs in the PYS package or in clearer gameplay contract/validation evidence.
 
 Inspectors are local integrity surfaces, not setup guides. They may show field-local contract issues, local validation warnings, or small asset-local utilities such as syncing an `InputProfile` from its assigned Unity Input Action Asset. They should not carry route setup cards, genre/preset buttons, alternate proof guidance, projection rows, handoff adapters, or export logic.
 
-PYS exports are external read-only diagnostics from the exact projection packet the PYS UI renders. Current package docs for tab contracts, hygiene lenses, target-project integration, and validation live with the installed/source `com.pys.authoring` package.
+When restored, PYS exports are external read-only diagnostics from the exact projection packet the PYS UI renders. Package docs for tab contracts, hygiene lenses, target-project integration, and validation live with the external `com.pys.authoring` package.
 
 ## Platform Health
 
-The codebase is a usable shared gameplay foundation. The authoring graph carries real setup guidance, and the runtime setup path is understandable from contracts, dependency reflection, and local validators.
+The codebase is a usable shared gameplay foundation. The runtime setup path is understandable from gameplay contracts, dependency reflection, and local validators. PYS graph guidance is paused until the external package is restored.
 
-Use the latest PYS exports as read-only diagnostics for source/contract ownership, dependency pressure, route setup evidence, and projection health. Export counts are evidence for the current audit moment, not durable architecture truth. Expected composition, editor audit, scanner, vocabulary, and module-owned capability pressure should stay visible without being treated as cleanup work unless a current Hygiene export promotes it into Cleanup Focus.
+When PYS is available, use its exports as read-only diagnostics for source/contract ownership, dependency pressure, route setup evidence, and projection health. Export counts are evidence for the current audit moment, not durable architecture truth. Expected composition, editor audit, scanner, vocabulary, and module-owned capability pressure should stay visible without being treated as cleanup work unless a current Hygiene export promotes it into Cleanup Focus.
 
 The main engineering risks are:
 
@@ -113,14 +113,12 @@ Hygiene now has source-derived runtime communication pressure categories for dir
 
 ## Verification Posture
 
-Use Unity Test Runner as the durable gate when runtime/editor code changes. For docs-only consolidation, use link/reference checks and `git diff --check`.
+The package test suite has been intentionally removed while gameplay mechanics are being worked out. Use Unity Editor compilation and manual Play Mode proofs as the current validation surface. For docs-only consolidation, use link/reference checks and `git diff --check`.
 
-Manual Authoring Window walkthroughs are still required for user-flow confidence because static tests can prove graph shape but not whether the setup feels clear.
+Until Unity's Interactive Tutorial Framework is installed and a project walkthrough is authored, validate the user setup path manually through native Unity workflows. When available, PYS exports remain diagnostics; the future Unity walkthrough should become the user-facing guide.
 
-The default test gate should stay focused on seam protection rather than fake gameplay confidence:
+The current validation posture is:
 
 - **Manual play proofs** answer whether the game actually feels and works in Unity.
-- **Automated tests** protect data transfer, ownership, routing, contracts, graph projections, exports, and refactor seams.
-- **Authoring exports** show what the system currently understands.
-
-Old broad feature-domain matrices, documentation contract audits, classifier detail sweeps, and source-text tests have been removed from the active package. Add new automated tests only when they protect a current seam, data transfer, route projection, or runtime ownership rule. Do not add tests that only lock source prose, stale docs, or simulated gameplay claims that still require a Unity proof.
+- **Automated tests** are deferred until mechanics and ownership contracts stabilize; do not recreate the former suite as a parallel source of expectations.
+- **Authoring exports**, when available, show what the system currently understands.

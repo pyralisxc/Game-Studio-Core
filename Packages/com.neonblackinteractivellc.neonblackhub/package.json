@@ -2,20 +2,18 @@
 	"name": "com.neonblackinteractivellc.neonblackhub",
 	"displayName":"Neon Black Hub",
 	"version": "0.2.9",
-	"unity": "6000.4",
-	"unityRelease": "0f1",
+	"unity": "6000.6",
+	"unityRelease": "10f1",
 	"description": "Neon Black Hub is the shared gameplay package in this project. \n Its active game-facing toolkit is NeonBlack Gameplay, which now physically lives under the embedded gameplay folder. \n\n Read the README.md for setup instructions.",
 	"dependencies": {
-		"com.unity.addressables": "2.9.1",
-		"com.unity.cinemachine": "3.1.4",
-		"com.unity.inputsystem": "1.19.0",
-		"com.unity.localization": "1.5.8",
-		"com.unity.netcode.gameobjects": "2.10.0",
-		"com.unity.test-framework": "1.6.0",
-		"com.unity.transport": "2.6.0",
-		"com.pys.authoring": "0.1.0",
-		"jp.hadashikick.vcontainer": "1.17.0",
-		"com.unity.ugui": "2.0.0"
+		"com.unity.addressables": "2.11.2",
+		"com.unity.cinemachine": "6.6.0",
+		"com.unity.inputsystem": "1.20.1",
+		"com.unity.localization": "1.5.14",
+		"com.unity.netcode.gameobjects": "2.14.0",
+		"com.unity.transport": "6.6.0",
+		"jp.hadashikick.vcontainer": "1.19.0",
+		"com.unity.ugui": "2.6.0"
 	},
 	"samples": [
 		{

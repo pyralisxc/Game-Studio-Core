@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Rpg;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Rpg.Runtime
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.rpg.progression",
         Category = "Progression",
@@ -22,6 +25,7 @@ namespace NeonBlack.Gameplay.Modules.Rpg.Runtime
         SuccessChecks = new[] { "Grant experience to an actor and verify they level up according to the progression curve." },
         Tags = new[] { "capability:Progression", "runtime:CharacterPawnGameplay", "axiom:Realtime", "axiom:TurnBased", "lane:RPG", "priority:Primary" }
     )]
+#endif
     public sealed class ProgressionService : IProgressionService
 {
         private readonly IProgressionCurve _curve;

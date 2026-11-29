@@ -6,10 +6,13 @@ using NeonBlack.Gameplay.Data.Presentation;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using NeonBlack.Gameplay.Core.Types.Input;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Character
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "presentation.pawn.3d",
         Category = "Animation",
@@ -20,6 +23,7 @@ namespace NeonBlack.Gameplay.Modules.Character
         SuccessChecks = new[] { "Move the 3D pawn and verify Animator signals follow movement and combat state." },
         Tags = new[] { "capability:Animation", "axiom:Dimensions3D" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Modules/Character/Rigged3D/Pawn 3D Presentation Component")]
     public sealed class Pawn3DPresentationComponent : MonoBehaviour, IPawnPresentationModule, IRuntimeValidationProvider
     {

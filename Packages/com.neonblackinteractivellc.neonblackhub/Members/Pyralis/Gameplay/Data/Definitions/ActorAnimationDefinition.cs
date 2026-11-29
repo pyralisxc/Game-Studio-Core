@@ -4,10 +4,13 @@ using System.Linq;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Animation",
         CapabilityPath = "Animation/Definitions/Actor Animation Definition",
@@ -19,6 +22,7 @@ namespace NeonBlack.Gameplay.Data.Definitions
         RoleTags = new[] { "IntentRouteEssential", "AnimationDefinitionRouteSupport" },
         Tags = new[] { "capability:Animation", "runtime:AnimationPresentation" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Definitions/Actor Animation Definition", fileName = "ActorAnimationDefinition", order = 70)]
     public class ActorAnimationDefinition : ScriptableObject, IRuntimeValidationProvider
     {

@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Rpg;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Rpg.Runtime
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.rpg.skilltree",
         Category = "Skill Tree",
@@ -21,6 +24,7 @@ namespace NeonBlack.Gameplay.Modules.Rpg.Runtime
         SuccessChecks = new[] { "Unlock a skill and verify that its stat modifiers are applied to the character." },
         Tags = new[] { "capability:SkillTree", "runtime:CharacterPawnGameplay", "axiom:Realtime", "axiom:TurnBased", "lane:RPG", "priority:Primary" }
     )]
+#endif
     public sealed class SkillTreeService : ISkillTreeService
 {
         private const string SkillModifierSourcePrefix = "skill:";

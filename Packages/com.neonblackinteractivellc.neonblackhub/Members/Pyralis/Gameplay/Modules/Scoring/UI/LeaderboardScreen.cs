@@ -4,7 +4,9 @@ using TMPro;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using UnityEngine.UI;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Scoring
 {
@@ -12,6 +14,7 @@ namespace NeonBlack.Gameplay.Modules.Scoring
     /// Page-swap leaderboard screen. Hides the main menu page and shows the leaderboard page,
     /// matching the pattern used by SettingsScreen.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "U I",
         CapabilityPath = "UI/HUD/Leaderboard Screen",
@@ -28,6 +31,7 @@ namespace NeonBlack.Gameplay.Modules.Scoring
         SuccessChecks = new[] { "Open the leaderboard in the menu and verify the 'Fetching scores...' status appears." },
         Tags = new[] { "capability:UI" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Scoring/Leaderboard Screen")]
     public class LeaderboardScreen : MonoBehaviour, IRuntimeValidationProvider
     {

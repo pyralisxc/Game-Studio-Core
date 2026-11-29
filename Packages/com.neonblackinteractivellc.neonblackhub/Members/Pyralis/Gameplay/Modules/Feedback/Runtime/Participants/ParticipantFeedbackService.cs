@@ -2,7 +2,9 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Participants;
 using System;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Feedback
 {
@@ -11,6 +13,7 @@ namespace NeonBlack.Gameplay.Modules.Feedback
     /// <summary>
     /// Service for publishing and streaming feedback events (e.g., scoring, health changes) to participants.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "V F X",
         CapabilityPath = "Presentation/Feedback/Participant Feedback Service",
@@ -20,6 +23,7 @@ namespace NeonBlack.Gameplay.Modules.Feedback
         SuccessChecks = new[] { "Publish a score event via the service and verify it is received by registered UI listeners." },
         Tags = new[] { "capability:VFX" }
     )]
+#endif
     public class ParticipantFeedbackService : MonoBehaviour, IGameService, IParticipantFeedbackStream, IParticipantFeedbackPublisher
     {
         public event Action<ParticipantFeedbackMessage> FeedbackPublished;

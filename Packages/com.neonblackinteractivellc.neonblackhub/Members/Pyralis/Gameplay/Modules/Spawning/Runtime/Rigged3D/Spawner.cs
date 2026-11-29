@@ -1,13 +1,16 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Spawning
 {
 /// <summary>
 /// General-purpose prefab and sprite spawner with optional patrol movement.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Environment",
         Surface = AuthoringSurface.Goal,
@@ -22,6 +25,7 @@ namespace NeonBlack.Gameplay.Modules.Spawning
         Tags = new[] { "capability:Environment" },
         Selectable = false
     )]
+#endif
 public class Spawner : GameplayTickBehaviour, IRuntimeValidationProvider
 {
     public IEnumerable<RuntimeValidationIssue> GetRuntimeValidationIssues()
@@ -257,6 +261,7 @@ public class Spawner : GameplayTickBehaviour, IRuntimeValidationProvider
 /// Lightweight component automatically added to every spawned object so the
 /// Spawner can track how many are still alive without needing a list.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Environment",
         Surface = AuthoringSurface.RequiredSetup,
@@ -265,6 +270,7 @@ public class Spawner : GameplayTickBehaviour, IRuntimeValidationProvider
         Tags = new[] { "capability:Environment" },
         Selectable = false
     )]
+#endif
 public class SpawnTracker : MonoBehaviour, IRuntimeValidationProvider
 {
     public IEnumerable<RuntimeValidationIssue> GetRuntimeValidationIssues()

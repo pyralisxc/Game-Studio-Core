@@ -2,11 +2,14 @@ using NeonBlack.Gameplay.Data.Definitions.Combat;
 using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Feedback
 {
     [AddComponentMenu("NeonBlack/Gameplay/Feedback/Actor Feedback Component")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.actor.feedback",
         Category = "V F X",
@@ -27,6 +30,7 @@ namespace NeonBlack.Gameplay.Modules.Feedback
         Tags = new[] { "capability:VFX", "lane:Feedback" },
         Selectable = false
     )]
+#endif
     public class ActorFeedbackComponent : MonoBehaviour, IActorFeedbackPublisher
     {
         [SerializeField] private ActorFeedbackProfile feedbackProfile;

@@ -3,10 +3,13 @@ using NeonBlack.Gameplay.Modules.Hazards;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using UnityEngine.Events;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Hazards.Zones
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat, Puzzle",
         CapabilityPath = "Combat/Actions/Damage Zone2D",
@@ -18,6 +21,7 @@ namespace NeonBlack.Gameplay.Modules.Hazards.Zones
         SuccessChecks = new[] { "Walk an actor into the zone and verify it takes repeated damage." },
         Tags = new[] { "capability:Combat", "capability:Puzzle", "axiom:Dimensions2D" }
     )]
+#endif
     [RequireComponent(typeof(Collider2D))]
     [AddComponentMenu("NeonBlack/Gameplay/Zones/Damage Zone 2D")]
     public partial class DamageZone2D : GameplayTickBehaviour, IRuntimeValidationProvider

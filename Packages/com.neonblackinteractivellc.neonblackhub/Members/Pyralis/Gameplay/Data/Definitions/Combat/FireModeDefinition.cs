@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Fire Mode Definition",
@@ -14,6 +17,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Combat
         SuccessChecks = new[] { "Equip a weapon with this fire mode and verify the firing cadence and spread." },
         Tags = new[] { "capability:Combat", "runtime:Combat" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Combat/Fire Mode Definition", fileName = "FireModeDefinition")]
     public class FireModeDefinition : ScriptableObject
     {

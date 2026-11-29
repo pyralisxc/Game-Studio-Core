@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Scoring
 {
@@ -17,6 +19,7 @@ namespace NeonBlack.Gameplay.Modules.Scoring
     ///   3. Optionally assign _bonusClip for an audio cue on reward.
     ///   4. Tune _collectiblesPerBonus and _stillnessInterval in the Inspector.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Session",
         CapabilityPath = "Goals & Scoring/Bonuses/Stillness Bonus 2D",
@@ -32,6 +35,7 @@ namespace NeonBlack.Gameplay.Modules.Scoring
         SuccessChecks = new[] { "Stay still for 3 seconds and verify the score increases." },
         Tags = new[] { "capability:Session" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Modules/Scoring/Stillness Bonus 2D")]
     public class StillnessBonus2D : GameplayTickBehaviour, IGameplayRuntimeServicesReceiver, IRuntimeValidationProvider
     {
@@ -45,7 +49,6 @@ namespace NeonBlack.Gameplay.Modules.Scoring
         [Header("Reward Settings")]
         [SerializeField, Tooltip("Points added to the score each time the stillness interval completes.")]
         [Min(1)]
-        [UnityEngine.Serialization.FormerlySerializedAs("_crumbsPerBonus")]
         private int _collectiblesPerBonus = 1;
 
         [SerializeField, Tooltip("Seconds of consecutive stillness required to earn the reward.")]

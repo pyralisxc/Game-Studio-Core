@@ -1,12 +1,15 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Contracts.Networking;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.Ownership
 {
     /// <summary>
     /// Default local/offline ownership policy used until an online backend overrides it.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Networking",
         CapabilityPath = "Core Setup/Session/Local Ownership Service",
@@ -19,6 +22,7 @@ namespace NeonBlack.Gameplay.Glue.Ownership
         Tags = new[] { "capability:Networking" },
         Selectable = false
     )]
+#endif
     public sealed class LocalSessionOwnershipService : ISessionOwnershipService
 {
         public bool IsServerAuthoritative => false;

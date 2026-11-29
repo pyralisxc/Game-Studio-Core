@@ -4,13 +4,16 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Video;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
 {
     /// <summary>
     /// Drives the company splash/intro scene.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Setup, U I",
         CapabilityPath = "UI/HUD/Splash Screen Controller",
@@ -26,6 +29,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
         SuccessChecks = new[] { "Verify the intro splash plays and transitions to the main menu successfully." },
         Tags = new[] { "capability:Setup", "capability:UI" }
     )]
+#endif
     public class SplashScreenController : MonoBehaviour
     {
         [Header("Video (optional - leave empty for static image)")]

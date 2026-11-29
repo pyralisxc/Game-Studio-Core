@@ -3,7 +3,9 @@ using NeonBlack.Gameplay.Data.Definitions.Combat;
 using System;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
@@ -19,6 +21,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
 ///   5. Optionally assign a WeaponData asset.
 ///   6. Call Fire() from combat logic to arm the active hit window.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         StableId = "combat.hitbox.2d",
         Category = "Combat Sensors",
@@ -29,6 +32,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "The 2D hitbox damages a valid target during its active window." },
         Tags = new[] { "capability:CombatSensors", "axiom:Realtime", "axiom:Dimensions2D" }
     )]
+#endif
 [RequireComponent(typeof(Collider2D))]
 public class HitBox2D : GameplayTickBehaviour
 {

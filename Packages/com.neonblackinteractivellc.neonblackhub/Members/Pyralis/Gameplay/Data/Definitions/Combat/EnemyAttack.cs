@@ -2,10 +2,13 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Enemy Attack",
@@ -16,6 +19,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Combat
         SuccessChecks = new[] { "Verify the enemy triggers this attack when within the specified range." },
         Tags = new[] { "capability:Combat", "runtime:Combat" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Combat/Enemy Attack", fileName = "NewEnemyAttack")]
     public class EnemyAttack : ScriptableObject, IRuntimeValidationProvider
     {

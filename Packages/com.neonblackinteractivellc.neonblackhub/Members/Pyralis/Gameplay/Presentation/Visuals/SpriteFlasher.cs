@@ -4,7 +4,9 @@ using NeonBlack.Gameplay.Data.Presentation;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.Visuals
 {
@@ -13,6 +15,7 @@ namespace NeonBlack.Gameplay.Presentation.Visuals
 /// Supports Pulse, Strobe, Blink, and ColorCycle modes via FlashEffectProfile assets.
 /// A single component works on hazards, players, UI sprites, backgrounds, and other 2D visuals.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "V F X",
         CapabilityPath = "Presentation/Feedback/Sprite Flasher",
@@ -28,6 +31,7 @@ namespace NeonBlack.Gameplay.Presentation.Visuals
         SuccessChecks = new[] { "Assign a FlashEffectProfile and call Play() or PlayOneShot() from the owning gameplay script." },
         Tags = new[] { "capability:VFX" }
     )]
+#endif
 public class SpriteFlasher : MonoBehaviour, IVisualFlashPlayer
 {
     [Header("Targets")]

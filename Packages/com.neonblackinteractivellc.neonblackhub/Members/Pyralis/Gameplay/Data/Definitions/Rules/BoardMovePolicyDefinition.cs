@@ -2,7 +2,9 @@ using NeonBlack.Gameplay.Data.Tabletop;
 using NeonBlack.Gameplay.Core.Contracts;
 using System.Collections.Generic;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Rules
 {
@@ -27,6 +29,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Rules
     /// <summary>
     /// Designer-authored movement policy for board and tabletop pieces.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Tabletop, Grid",
         CapabilityPath = "Tabletop/Board/Board Move Policy Definition",
@@ -36,6 +39,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Rules
         SuccessChecks = new[] { "Verify that pieces can only move according to the shape and distance defined in this policy." },
         Tags = new[] { "capability:Tabletop", "capability:Grid", "runtime:BoardCardTabletop" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Rules/Board Move Policy", fileName = "BoardMovePolicy", order = -80)]
     public class BoardMovePolicyDefinition : ScriptableObject, IRuntimeValidationProvider
     {

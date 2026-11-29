@@ -4,13 +4,16 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
 {
     /// <summary>
     /// Drives the optional LoadingScreen intermediate scene.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "U I, Setup",
         CapabilityPath = "Core Setup/Navigation/Loading Screen Controller",
@@ -26,6 +29,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
         Tags = new[] { "capability:UI", "capability:Setup" },
         Selectable = false
     )]
+#endif
     public class LoadingScreenController : MonoBehaviour
     {
         [SerializeField] private Slider _progressBar;

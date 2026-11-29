@@ -2,13 +2,16 @@ using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
 {
     /// <summary>
     /// Destroys duplicate EventSystems and AudioListeners during scene transitions.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Setup",
         CapabilityPath = "Core Setup/Navigation/Scene Guard",
@@ -22,6 +25,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
         Tags = new[] { "capability:Setup" },
         Selectable = false
     )]
+#endif
     public class SceneGuard : MonoBehaviour
     {
         private void Awake()

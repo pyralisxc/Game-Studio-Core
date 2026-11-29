@@ -2,11 +2,14 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using NeonBlack.Gameplay.Data.Profiles;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Enemies
 {
     [AddComponentMenu("NeonBlack/Gameplay/Enemies/Enemy Ambient Component")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "enemy.ambient.component",
         Category = "Combat, Animation",
@@ -24,6 +27,7 @@ namespace NeonBlack.Gameplay.Modules.Enemies
         Tags = new[] { "capability:Combat", "capability:Animation", "lane:Enemy" },
         Selectable = false
     )]
+#endif
     public class EnemyAmbientComponent : GameplayTickBehaviour
 {
         [SerializeField] private EnemyAmbientProfile ambientProfile;

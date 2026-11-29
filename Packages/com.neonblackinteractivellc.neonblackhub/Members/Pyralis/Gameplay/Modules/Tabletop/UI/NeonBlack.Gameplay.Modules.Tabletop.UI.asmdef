@@ -4,8 +4,7 @@
     "NeonBlack.Gameplay.Core",
     "NeonBlack.Gameplay.Data",
     "NeonBlack.Gameplay.Modules.Tabletop",
-    "Unity.TextMeshPro",
-    "Pys.Authoring.Contracts"
+    "Unity.TextMeshPro"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

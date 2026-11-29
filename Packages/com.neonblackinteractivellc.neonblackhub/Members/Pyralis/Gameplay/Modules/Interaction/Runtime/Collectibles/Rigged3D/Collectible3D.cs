@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Interaction
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Inventory",
         CapabilityPath = "Interaction/Collectibles/Collectible 3D",
@@ -18,6 +21,7 @@ namespace NeonBlack.Gameplay.Modules.Interaction
         SuccessChecks = new[] { "Walk an actor into the collectible and verify it disappears and awards points." },
         Tags = new[] { "capability:Inventory", "axiom:Dimensions3D" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Interaction/Collectibles/Collectible 3D")]
     [RequireComponent(typeof(Collider))]
     public class Collectible3D : GameplayTickBehaviour, IPickupCollectible, IRuntimeValidationProvider

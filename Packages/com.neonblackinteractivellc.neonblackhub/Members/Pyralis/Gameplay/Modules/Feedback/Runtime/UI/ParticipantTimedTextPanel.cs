@@ -2,10 +2,13 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using TMPro;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Feedback.UI
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "U I",
         CapabilityPath = "UI/HUD/Participant Timed Text Panel",
@@ -15,6 +18,7 @@ namespace NeonBlack.Gameplay.Modules.Feedback.UI
         SuccessChecks = new[] { "Call ShowText() from a script and verify the label appears on screen." },
         Tags = new[] { "capability:UI" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Feedback/UI/Participant Timed Text Panel")]
     public class ParticipantTimedTextPanel : MonoBehaviour, IRuntimeValidationProvider
     {

@@ -3,7 +3,9 @@ using NeonBlack.Gameplay.Data.Definitions.Combat;
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
@@ -11,6 +13,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
     /// Overlap-query hitbox. The BoxCollider or SphereCollider on this GameObject
     /// is used as a sizing volume and gizmo only; it is disabled at runtime.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "combat.hitbox.3d",
         Category = "Combat Sensors",
@@ -22,6 +25,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "The hitbox damages a valid target and plays impact feedback." },
         Tags = new[] { "capability:CombatSensors", "axiom:Realtime", "axiom:Dimensions3D", "lane:Combat", "priority:Primary" }
     )]
+#endif
     [RequireComponent(typeof(Collider))]
     public class HitBox : MonoBehaviour
     {

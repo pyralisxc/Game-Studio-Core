@@ -8,13 +8,16 @@ using NeonBlack.Gameplay.Modules.Interaction;
 using NeonBlack.Gameplay.Modules.Scoring;
 using UnityEngine;
 using UnityEngine.Events;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.SceneFlow.Arcade2D
 {
 /// <summary>
 /// Central game orchestrator for the current 2D score-loop runtime.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Setup, Session",
         CapabilityPath = "Core Setup/Session/Arcade Game Flow Controller",
@@ -26,12 +29,13 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Arcade2D
         SetupSteps = new[] 
     { 
         "Wire system references (Score, Hazards, Pickups, etc.).",
-        "For participant-spawned pawns, let the roster provide active controllers. Use explicit Player Controllers only for intentionally standalone scene-authored tests."
+        "The session participant roster supplies the active player pawns."
     },
         SuccessChecks = new[] { "Start the game and verify the session initializes and transitions to the Playing state." },
         Tags = new[] { "capability:Setup", "capability:Session", "axiom:Dimensions2D" },
         Selectable = false
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Glue/SceneFlow/Arcade2D/Arcade Game Flow Controller")]
 [DefaultExecutionOrder(-20)]
 public partial class ArcadeGameFlowController : MonoBehaviour,

@@ -4,6 +4,8 @@ This is the current hard-cut audit lane for turning scattered runtime setup and 
 
 The goal is not to resurrect a broad `Glue` layer. The goal is to let the codebase metamorphose into a smaller runtime wiring surface:
 
+PYS integration is temporarily unavailable in this project. References below describe the intended evidence surface after the external package is restored; gameplay contract metadata is currently gated behind `NEONBLACK_ENABLE_PYS_AUTHORING`.
+
 - Core defines shared words, contracts, and small value types.
 - Data defines authored recipes and defaults.
 - Modules own gameplay behavior.
@@ -15,9 +17,9 @@ The goal is not to resurrect a broad `Glue` layer. The goal is to let the codeba
 
 Runtime composition has improved: modules no longer depend on Glue, Core is mostly neutral, and feature behavior is more locally owned. The remaining pressure is that several systems still express the same setup truth in different shapes.
 
-Today, setup and delivery meaning can appear as:
+Setup and delivery meaning can appear as:
 
-- PYS authoring contracts
+- gated PYS authoring metadata
 - local runtime validation providers
 - serialized fields
 - VContainer injection

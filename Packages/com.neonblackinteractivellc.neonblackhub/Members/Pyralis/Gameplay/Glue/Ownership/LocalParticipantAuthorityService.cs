@@ -1,12 +1,15 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Contracts.Networking;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.Ownership
 {
     /// <summary>
     /// Default local authority model for offline and same-machine sessions.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Networking",
         CapabilityPath = "Core Setup/Participants/Local Authority Service",
@@ -19,6 +22,7 @@ namespace NeonBlack.Gameplay.Glue.Ownership
         Tags = new[] { "capability:Networking" },
         Selectable = false
     )]
+#endif
     public sealed class LocalParticipantAuthorityService : IParticipantAuthorityService
     {
         public bool IsLocalParticipant(ParticipantAuthorityRequest request)

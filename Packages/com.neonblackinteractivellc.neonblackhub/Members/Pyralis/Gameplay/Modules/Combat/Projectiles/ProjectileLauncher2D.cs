@@ -2,10 +2,13 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Data.Definitions.Combat;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         CapabilityPath = "Combat/Actions/Projectile Launcher2D",
@@ -16,6 +19,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         SuccessChecks = new[] { "Fire a 2D projectile and verify it impacts a 2D HealthComponent." },
         Tags = new[] { "capability:Combat", "axiom:Realtime", "axiom:Dimensions2D" }
     )]
+#endif
     public sealed class ProjectileLauncher2D : ProjectileLauncherBase, IRuntimeValidationProvider
     {
         public IEnumerable<RuntimeValidationIssue> GetRuntimeValidationIssues()

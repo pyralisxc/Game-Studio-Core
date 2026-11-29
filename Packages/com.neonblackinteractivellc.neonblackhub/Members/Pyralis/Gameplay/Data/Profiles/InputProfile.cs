@@ -3,8 +3,9 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Definitions;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
@@ -48,7 +49,6 @@ namespace NeonBlack.Gameplay.Data.Profiles
         public string actionName = "Move";
         [Tooltip("Expected value shape for authoring validation and creator guidance.")]
         public GameplayInputValueType valueType = GameplayInputValueType.Vector2;
-        [FormerlySerializedAs("requiredForProof")]
         [Tooltip("Whether this action must exist for player-owned runtime input to be considered ready.")]
         public bool requiredForGameplay = true;
         [Tooltip("Optional animation signal key. Built-in roles can map through PawnAnimationProfile; custom keys can drive ActorAnimationSignal.Custom.")]
@@ -115,6 +115,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
     /// <summary>
     /// Authoring profile for participant input ownership and preferred control schemes.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "input.profile",
         Category = "Input",
@@ -140,6 +141,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Input", "runtime:ActionTargeting", "lane:Input", "priority:AuxiliaryDefault" },
         Selectable = false
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Profiles/Input Profile", fileName = "InputProfile", order = -90)]
     public class InputProfile : ScriptableObject, IRuntimeValidationProvider
     {

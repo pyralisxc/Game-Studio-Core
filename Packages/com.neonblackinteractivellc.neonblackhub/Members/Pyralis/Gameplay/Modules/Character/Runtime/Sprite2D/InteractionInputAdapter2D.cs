@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Character
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Puzzle, Input",
         CapabilityPath = "Input/Pawn/Interaction Input Adapter 2D",
@@ -18,6 +21,7 @@ namespace NeonBlack.Gameplay.Modules.Character
         SuccessChecks = new[] { "Verify interaction triggers the installed feature." },
         Tags = new[] { "capability:Puzzle", "capability:Input" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Interaction/Interaction Input Adapter 2D")]
     public class InteractionInputAdapter2D : MonoBehaviour, IActorInteractionInputReceiver2D, IRuntimeValidationProvider
     {

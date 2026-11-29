@@ -1,8 +1,11 @@
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Core.Actions
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Session",
         Surface = AuthoringSurface.Goal,
@@ -12,6 +15,7 @@ namespace NeonBlack.Gameplay.Core.Actions
         SuccessChecks = new[] { "Check if CanResolve returns true for its intended ActionId." },
         Tags = new[] { "capability:Session" }
     )]
+#endif
     public interface IActionResolver
     {
         bool CanResolve(ActionExecutionContext context);

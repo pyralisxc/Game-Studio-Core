@@ -5,8 +5,7 @@
     "NeonBlack.Gameplay.Data",
     "NeonBlack.Gameplay.Modules.Rpg",
     "Unity.TextMeshPro",
-    "UnityEngine.UI",
-    "Pys.Authoring.Contracts"
+    "UnityEngine.UI"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

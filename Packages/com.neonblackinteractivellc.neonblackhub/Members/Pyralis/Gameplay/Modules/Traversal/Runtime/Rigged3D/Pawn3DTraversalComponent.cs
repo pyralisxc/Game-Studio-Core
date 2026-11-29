@@ -6,10 +6,13 @@ using NeonBlack.Gameplay.Data.Interactions;
 using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Data.Participants;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Traversal
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Traversal",
         CapabilityPath = "Movement/Traversal/Pawn3D Traversal Component",
@@ -30,6 +33,7 @@ namespace NeonBlack.Gameplay.Modules.Traversal
         Tags = new[] { "capability:Traversal", "axiom:Dimensions3D" },
         Selectable = false
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Modules/Traversal/Rigged3D/Pawn 3D Traversal Component")]
     [RequireComponent(typeof(CharacterController))]
     public sealed partial class Pawn3DTraversalComponent : GameplayTickBehaviour, IPawnTraversalModule, IActorTraversalFeature, IActorInteractionHandler

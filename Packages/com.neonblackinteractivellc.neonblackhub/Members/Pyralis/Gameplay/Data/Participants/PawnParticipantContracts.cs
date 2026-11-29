@@ -1,7 +1,9 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Definitions;
 using NeonBlack.Gameplay.Data.Profiles;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Participants
 {
@@ -42,6 +44,7 @@ namespace NeonBlack.Gameplay.Data.Participants
         void ApplyInputProfile(PawnProfileApplicationContext context, InputProfile inputProfile);
     }
 
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat",
         Surface = AuthoringSurface.Goal,
@@ -50,6 +53,7 @@ namespace NeonBlack.Gameplay.Data.Participants
         SuccessChecks = new[] { "Verify that ApplyCombatProfile is called when the pawn is initialized." },
         Tags = new[] { "capability:Combat" }
     )]
+#endif
     public interface IPawnCombatModule
     {
         void ApplyCombatProfile(PawnProfileApplicationContext context, PawnCombatProfile combatProfile);

@@ -2,13 +2,16 @@ using NeonBlack.Gameplay.Data.Tabletop;
 using NeonBlack.Gameplay.Core.Contracts;
 using System.Collections.Generic;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Rules
 {
     /// <summary>
     /// Designer-authored board layout for tabletop and grid-based rules.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Tabletop, Grid",
         CapabilityPath = "Tabletop/Board/Board Definition",
@@ -18,6 +21,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Rules
         SuccessChecks = new[] { "Verify the board dimensions and starting pieces are correct in the Board Presenter." },
         Tags = new[] { "capability:Tabletop", "capability:Grid", "runtime:BoardCardTabletop" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Rules/Board Definition", fileName = "BoardDefinition", order = -100)]
     public class BoardDefinition : ScriptableObject, IRuntimeValidationProvider
     {

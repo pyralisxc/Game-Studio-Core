@@ -8,10 +8,13 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Rpg.UI
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.rpg.dialogue.ui",
         Category = "Dialogue",
@@ -23,6 +26,7 @@ namespace NeonBlack.Gameplay.Modules.Rpg.UI
         SuccessChecks = new[] { "Open one RPG dialogue panel and verify speaker, line, choices, and validation issues render from authored dialogue data." },
         Tags = new[] { "capability:Dialogue", "runtime:CharacterPawnGameplay", "lane:RPG" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/RPG/UI/RPG Dialogue Panel Presenter")]
     public sealed class RpgDialoguePanelPresenter : MonoBehaviour, IRuntimeValidationProvider
     {

@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions
 {
@@ -17,6 +19,7 @@ namespace NeonBlack.Gameplay.Data.Definitions
     /// <summary>
     /// Top-level session definition for local-first, N-participant-ready gameplay startup.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "session.definition",
         Category = "Session",
@@ -36,6 +39,7 @@ namespace NeonBlack.Gameplay.Data.Definitions
         RoleTags = new[] { "IntentRouteEssential", "CoreRouteAnchor" },
         Tags = new[] { "capability:Session", "runtime:PlatformCore", "priority:Primary" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Definitions/Session Definition", fileName = "SessionDefinition", order = 0)]
     public class SessionDefinition : ScriptableObject, IRuntimeValidationProvider
     {

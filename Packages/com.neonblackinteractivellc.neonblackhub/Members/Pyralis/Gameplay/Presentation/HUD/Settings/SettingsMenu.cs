@@ -2,13 +2,16 @@ using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Presentation.HUD.Settings
 {
 /// <summary>
 /// Settings panel controller for the 3D main menu.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "U I, Setup",
         CapabilityPath = "Settings/UI/Settings Menu",
@@ -23,6 +26,7 @@ namespace NeonBlack.Gameplay.Presentation.HUD.Settings
         SuccessChecks = new[] { "Open the settings panel and verify sliders modify volume and the resolution dropdown updates display." },
         Tags = new[] { "capability:UI", "capability:Setup" }
     )]
+#endif
 public class SettingsMenu : MonoBehaviour, IGameplayRuntimeServicesReceiver
 {
     private const string KEY_FULLSCREEN = "Fullscreen";

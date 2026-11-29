@@ -1,9 +1,12 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Rpg;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Rpg.Runtime
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Vendors",
         CapabilityPath = "RPG/Vendors/Vendor Service",
@@ -19,6 +22,7 @@ namespace NeonBlack.Gameplay.Modules.Rpg.Runtime
         SuccessChecks = new[] { "Verify that TryBuy correctly subtracts currency and adds the item to the owner's inventory." },
         Tags = new[] { "capability:Vendors", "runtime:CharacterPawnGameplay", "axiom:Realtime", "axiom:TurnBased", "lane:RPG", "priority:Primary" }
     )]
+#endif
     public sealed class VendorService : IVendorService
 {
         private readonly IInventoryService _inventory;

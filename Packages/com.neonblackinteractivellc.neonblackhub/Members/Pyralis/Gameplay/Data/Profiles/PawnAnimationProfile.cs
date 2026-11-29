@@ -5,10 +5,13 @@ using NeonBlack.Gameplay.Core.Types.Animation;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Presentation.Animation;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Animation",
         CapabilityPath = "Presentation/Feedback/Pawn Animation Profile",
@@ -21,6 +24,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Animation", "runtime:AnimationPresentation", "lane:Animation", "priority:AuxiliaryDefault" },
         Selectable = false
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Profiles/Pawn Animation Profile", fileName = "PawnAnimationProfile", order = -30)]
     public class PawnAnimationProfile : ScriptableObject, IRuntimeValidationProvider
     {

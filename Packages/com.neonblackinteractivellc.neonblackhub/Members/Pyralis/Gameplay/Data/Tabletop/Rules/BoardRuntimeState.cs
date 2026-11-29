@@ -1,12 +1,15 @@
 using NeonBlack.Gameplay.Core.Contracts;
 using System.Collections.Generic;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Tabletop
 {
     /// <summary>
     /// Authoritative logical board state for tabletop-style games.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Tabletop, Grid",
         CapabilityPath = "Tabletop/Board/Board Runtime State",
@@ -15,6 +18,7 @@ namespace NeonBlack.Gameplay.Data.Tabletop
         SuccessChecks = new[] { "Board state correctly tracks piece occupancy and coordinate mapping at runtime." },
         Tags = new[] { "capability:Tabletop", "capability:Grid" }
     )]
+#endif
     public sealed class BoardRuntimeState : IBoardStateService
     {
         private readonly Dictionary<BoardCoordinate, BoardSpaceState> _spacesByCoordinate;

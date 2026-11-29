@@ -6,7 +6,9 @@ using NeonBlack.Gameplay.Glue.Spawning;
 using NeonBlack.Gameplay.Modules.Character;
 using Unity.Netcode;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Networking.Participants
 {
@@ -14,6 +16,7 @@ namespace NeonBlack.Gameplay.Networking.Participants
     /// Drop-in replacement for <see cref="ParticipantSpawnService"/> in online sessions.
     /// Registers spawned pawns with NGO and despawns them cleanly on removal.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Networking",
         CapabilityPath = "Networking/Participants/Networked Participant Spawn Service",
@@ -23,6 +26,7 @@ namespace NeonBlack.Gameplay.Networking.Participants
         RoleTags = new[] { "IntentRouteEssential", "NetworkRouteSupport" },
         Tags = new[] { "capability:Networking", "runtime:Networking" }
     )]
+#endif
     public class NetworkedParticipantSpawnService : ParticipantSpawnService
     {
         public override GameObject SpawnParticipantPawn(ParticipantHandle participant)

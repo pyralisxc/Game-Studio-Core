@@ -6,7 +6,9 @@ using NeonBlack.Gameplay.Core.Contracts.Networking;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using VContainer;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.Session
 {
@@ -16,6 +18,7 @@ namespace NeonBlack.Gameplay.Glue.Session
     /// <summary>
     /// Service for tracking and reading the high-level state of the gameplay session (e.g., Playing, Paused).
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Session",
         CapabilityPath = "Core Setup/Session/Session State Service",
@@ -34,6 +37,7 @@ namespace NeonBlack.Gameplay.Glue.Session
         Tags = new[] { "capability:Session" },
         Selectable = false
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Setup/Session State Service")]
     public class SessionStateService : MonoBehaviour, IGameService, IGameplayStateReader, IRuntimeValidationProvider
     {

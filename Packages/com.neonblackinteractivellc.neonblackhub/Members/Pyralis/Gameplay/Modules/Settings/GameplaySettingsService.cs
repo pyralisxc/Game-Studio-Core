@@ -3,7 +3,9 @@ using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using UnityEngine.Audio;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Settings
 {
@@ -23,6 +25,7 @@ namespace NeonBlack.Gameplay.Modules.Settings
 ///   2. Assign a SettingsProfile asset - it provides the AudioMixer and all default values.
 ///   3. Optionally override the Mixer field directly if the profile mixer is unavailable.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Audio, U I",
         CapabilityPath = "Settings/Runtime/Settings Manager",
@@ -34,6 +37,7 @@ namespace NeonBlack.Gameplay.Modules.Settings
         SuccessChecks = new[] { "Verify AudioMixer parameters 'MusicVolume' and 'SFXVolume' change when sliders are moved in the Settings UI." },
         Tags = new[] { "capability:Audio", "capability:UI" }
     )]
+#endif
 [DefaultExecutionOrder(-40)]
 public class GameplaySettingsService : MonoBehaviour, IGameplaySettingsApplier, IInputSettingsRegistrar, IRuntimeValidationProvider
 {

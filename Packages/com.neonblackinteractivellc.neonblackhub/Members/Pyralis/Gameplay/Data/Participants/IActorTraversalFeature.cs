@@ -2,10 +2,13 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using NeonBlack.Gameplay.Core.Types.Input;
 using NeonBlack.Gameplay.Data.Profiles;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Participants
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.actor.traversal.3d",
         Category = "Traversal",
@@ -30,6 +33,7 @@ namespace NeonBlack.Gameplay.Data.Participants
         Tags = new[] { "capability:Traversal", "lane:Traversal" },
         Selectable = false
     )]
+#endif
     public interface IActorTraversalFeature
     {
         float ShimmyVelocityX { get; }

@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 using NeonBlack.Gameplay.Core.Contracts;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "U I, V F X",
         CapabilityPath = "Presentation/Feedback/Actor Feedback Profile",
@@ -16,6 +19,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:UI", "capability:VFX", "runtime:AnimationPresentation" },
         Selectable = false
     )]
+#endif
 [CreateAssetMenu(menuName = "NeonBlack/Profiles/Actor Feedback Profile", fileName = "ActorFeedbackProfile")]
     public class ActorFeedbackProfile : ScriptableObject, IRuntimeValidationProvider
     {

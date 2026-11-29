@@ -1,8 +1,7 @@
 {
   "name": "NeonBlack.Gameplay.Core",
   "references": [
-    "Unity.InputSystem",
-    "Pys.Authoring.Contracts"
+    "Unity.InputSystem"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

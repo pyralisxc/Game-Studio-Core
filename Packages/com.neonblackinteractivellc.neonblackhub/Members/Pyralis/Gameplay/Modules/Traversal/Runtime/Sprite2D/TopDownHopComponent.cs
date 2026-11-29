@@ -2,7 +2,9 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Traversal
 {
@@ -11,6 +13,7 @@ namespace NeonBlack.Gameplay.Modules.Traversal
     /// a visual transform lifts on an arc.
     /// </summary>
     [AddComponentMenu("NeonBlack/Gameplay/Traversal/Top Down Hop Component")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.actor.traversal.topdown-hop",
         Category = "Movement, Traversal",
@@ -34,6 +37,7 @@ namespace NeonBlack.Gameplay.Modules.Traversal
         RoleTags = new[] { "VisualHop", "FakeGravityJump", "JumpConsumer" },
         Tags = new[] { "capability:Movement", "capability:Traversal", "runtime:CharacterPawnGameplay", "axiom:Dimensions2D", "axiom:GravityNone", "axiom:Realtime", "lane:Traversal" }
     )]
+#endif
 public sealed class TopDownHopComponent : GameplayTickBehaviour, IActorGameplayActionReceiver
 {
         [SerializeField] private TopDownHopProfile hopProfile;

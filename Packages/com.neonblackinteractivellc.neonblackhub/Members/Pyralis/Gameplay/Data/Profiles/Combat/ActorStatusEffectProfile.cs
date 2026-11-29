@@ -2,10 +2,13 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Definitions.Combat;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat, Stats",
         CapabilityPath = "Combat/Actions/Actor Status Effect Profile",
@@ -17,6 +20,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Combat", "capability:Stats", "runtime:Combat" },
         Selectable = false
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Profiles/Actor Status Effect Profile", fileName = "ActorStatusEffectProfile")]
     public class ActorStatusEffectProfile : ScriptableObject, IRuntimeValidationProvider
     {

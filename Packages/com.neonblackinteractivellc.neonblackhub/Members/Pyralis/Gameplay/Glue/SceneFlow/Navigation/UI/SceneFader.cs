@@ -4,13 +4,16 @@ using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
 {
     /// <summary>
     /// Scene navigation service that fades the screen before and after loading scenes.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Setup",
         CapabilityPath = "Core Setup/Navigation/Scene Fader",
@@ -27,6 +30,7 @@ namespace NeonBlack.Gameplay.Glue.SceneFlow.Navigation
         Tags = new[] { "capability:Setup" },
         Selectable = false
     )]
+#endif
     [DefaultExecutionOrder(-40)]
     public class SceneFader : MonoBehaviour, ISceneNavigator
     {

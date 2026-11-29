@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Interaction
 {
@@ -13,6 +15,7 @@ namespace NeonBlack.Gameplay.Modules.Interaction
 /// NOTE: CircleCollider2D is used instead of PolygonCollider2D - collectibles only need
 /// overlap detection, and Circle is an order of magnitude cheaper in Physics2D.
 /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 [AuthoringContract(
         Category = "Inventory",
         CapabilityPath = "Interaction/Collectibles/Collectible 2D",
@@ -27,6 +30,7 @@ namespace NeonBlack.Gameplay.Modules.Interaction
         SuccessChecks = new[] { "Walk the player into the collectible and verify points are added to the score service." },
         Tags = new[] { "capability:Inventory", "axiom:Dimensions2D" }
     )]
+#endif
 [AddComponentMenu("NeonBlack/Gameplay/Interaction/Collectibles/Collectible 2D")]
 [RequireComponent(typeof(CircleCollider2D))]
 public class Collectible2D : MonoBehaviour, IPickupCollectible, IRuntimeValidationProvider

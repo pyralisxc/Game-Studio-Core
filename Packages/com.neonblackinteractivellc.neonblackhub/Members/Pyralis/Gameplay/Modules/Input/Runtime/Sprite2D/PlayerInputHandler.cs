@@ -10,8 +10,7 @@ namespace NeonBlack.Gameplay.Modules.Input
 {
 /// <summary>
 /// Lower-level input reader used by <see cref="Motor2DInputAdapter"/>.
-/// New 2D player pawns should add Motor2DInputAdapter unless they intentionally
-/// need a custom direct-input route.
+/// Player input is supplied by the controlling participant's InputProfile.
 ///
 /// Reads input and feeds movement direction to Motor2D.
 /// Input priority: Gamepad -> Keyboard -> Virtual Joystick.
@@ -20,20 +19,13 @@ namespace NeonBlack.Gameplay.Modules.Input
 ///       when hardware input should trigger dash. Leave Dash absent for games where this
 ///       2D controller should not dash from keyboard/gamepad input.
 ///
-    /// Setup: new 2D player pawns should add Motor2DInputAdapter alongside Motor2D.
-    /// ParticipantDefinition.inputProfile supplies the InputActionAsset and action rows.
-    /// Optional direct scene pawns can still assign _inputActions locally for experiments.
-    /// Add PlayerInput only when local device pairing is part of the proof.
+    /// Motor2DInputAdapter is the supported Add Component surface. ParticipantDefinition.inputProfile
+    /// supplies the InputActionAsset and action rows; PlayerInput owns paired runtime actions when present.
 /// </summary>
 [AddComponentMenu("NeonBlack/Gameplay/Modules/Input/Sprite2D/Advanced Player Input Handler")]
 [DefaultExecutionOrder(-10)] // Register before settings services push input values during Start().
 public partial class PlayerInputHandler : GameplayTickBehaviour, IInputSettingsReceiver, IPawnInputModule, IPawnRuntimeServicesReceiver, IGameplayRuntimeServicesReceiver
 {
-    [Header("Input Actions")]
-    [SerializeField, Tooltip("Assign InputSystem_Actions.inputactions from the Assets root.\n" +
-        "Provides Player/Move (gamepad leftStick + WASD) and Player/Jump (Space + buttonSouth) actions.")]
-    private InputActionAsset _inputActions;
-
     [Header("References")]
     [SerializeField, Tooltip("The VirtualJoystick component on the JoystickContainer in the Canvas.")]
     private VirtualJoystick _joystick;
@@ -45,12 +37,6 @@ public partial class PlayerInputHandler : GameplayTickBehaviour, IInputSettingsR
     private RectTransform _rightZone;
     [SerializeField, Tooltip("The Canvas containing the input UI. Required for zone hit-testing on non-overlay canvases.")]
     private Canvas _canvas;
-
-    [SerializeField, Tooltip("Gameplay state provider that controls when player input is accepted. SessionStateService normally supplies IGameplayStateReader; assign this only for standalone custom state.")]
-    private MonoBehaviour _gameplayStateSource;
-
-    [SerializeField, Tooltip("Settings service that pushes joystick/gamepad deadzone and swap-controls values. GameplaySettingsService implements IInputSettingsRegistrar.")]
-    private MonoBehaviour _settingsRegistrarSource;
 
     [Header("Input Modes")]
     [SerializeField, Tooltip("Enable the virtual joystick.\nDisable to test without touch input.")]
@@ -111,16 +97,6 @@ public partial class PlayerInputHandler : GameplayTickBehaviour, IInputSettingsR
         _interactionInputReceiver = GetComponent<IActorInteractionInputReceiver2D>();
         _guardInputReceiver = GetComponent<IActorGuardInputReceiver2D>();
         _gameplayActionReceivers = GetComponentsInChildren<IActorGameplayActionReceiver>(true);
-
-        ResolveInputSettingsRegistrar()?.RegisterInputReceiver(this);
-
-        if (_playerInput != null && _playerInput.actions != null)
-        {
-            _inputActions = _playerInput.actions;
-        }
-
-        if (_inputActions != null)
-            BindActions();
     }
 
     private void OnEnable()
@@ -153,7 +129,7 @@ public partial class PlayerInputHandler : GameplayTickBehaviour, IInputSettingsR
 
     private void OnDestroy()
     {
-        ResolveInputSettingsRegistrar()?.UnregisterInputReceiver(this);
+        _inputSettingsRegistrar?.UnregisterInputReceiver(this);
     }
 
     public void ConfigureRuntime(IGameplayStateReader gameplayStateReader)
@@ -177,7 +153,7 @@ public partial class PlayerInputHandler : GameplayTickBehaviour, IInputSettingsR
         ConfigureRuntime(gameplayStateReader);
         if (inputSettingsRegistrar != null)
         {
-            ResolveInputSettingsRegistrar()?.UnregisterInputReceiver(this);
+            _inputSettingsRegistrar?.UnregisterInputReceiver(this);
             _inputSettingsRegistrar = inputSettingsRegistrar;
             _inputSettingsRegistrar.RegisterInputReceiver(this);
         }
@@ -267,25 +243,10 @@ public partial class PlayerInputHandler : GameplayTickBehaviour, IInputSettingsR
         if (!_loggedMissingGameplayState)
         {
             _loggedMissingGameplayState = true;
-            Debug.LogWarning("[PlayerInputHandler] Gameplay State Source is not configured yet. GameplaySessionBootstrap normally supplies SessionStateService during participant spawn; direct scene pawns can assign an IGameplayStateReader source.", this);
+            Debug.LogWarning("[PlayerInputHandler] Gameplay state has not been supplied by the runtime services.", this);
         }
 
         return false;
-    }
-
-    private IInputSettingsRegistrar ResolveInputSettingsRegistrar()
-    {
-        if (_inputSettingsRegistrar != null)
-            return _inputSettingsRegistrar;
-
-        if (_settingsRegistrarSource == null)
-            return null;
-
-        _inputSettingsRegistrar = _settingsRegistrarSource as IInputSettingsRegistrar;
-        if (_inputSettingsRegistrar == null)
-            _inputSettingsRegistrar = _settingsRegistrarSource.GetComponent<IInputSettingsRegistrar>();
-
-        return _inputSettingsRegistrar;
     }
 
     private void TriggerDash()

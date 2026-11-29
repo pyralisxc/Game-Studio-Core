@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Puzzle, Session",
         CapabilityPath = "Interaction/Profiles/Interaction Profile",
@@ -16,6 +19,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Puzzle", "capability:Session", "runtime:CharacterPawnGameplay" },
         Selectable = false
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Profiles/Interaction Profile", fileName = "InteractionProfile")]
     public class InteractionProfile : ScriptableObject, IRuntimeValidationProvider
     {

@@ -16,13 +16,16 @@ using NeonBlack.Gameplay.Glue.SceneServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.Bootstrap
 {
     /// <summary>
     /// Single supported startup path for NeonBlack Gameplay scenes.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "bootstrap.root",
         Category = "Setup",
@@ -48,6 +51,7 @@ namespace NeonBlack.Gameplay.Glue.Bootstrap
         RoleTags = new[] { "IntentRouteEssential", "CoreRouteAnchor" },
         Tags = new[] { "capability:Setup", "runtime:PlatformCore", "priority:Primary" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Setup/Gameplay Session Bootstrap")]
     [DefaultExecutionOrder(-1100)]
     [RequireComponent(typeof(GameplayLifetimeScope))]

@@ -2,11 +2,14 @@ using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Combat
 {
     [AddComponentMenu("NeonBlack/Gameplay/Combat/Actor Combat Reaction Component")]
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.actor.combat.reaction",
         Category = "Combat",
@@ -27,6 +30,7 @@ namespace NeonBlack.Gameplay.Modules.Combat
         Tags = new[] { "capability:Combat", "lane:Combat" },
         Selectable = false
     )]
+#endif
     public class ActorCombatReactionComponent : GameplayTickBehaviour, IDamageModifier, IActorGuardController
 {
         [SerializeField] private ActorCombatReactionProfile reactionProfile;

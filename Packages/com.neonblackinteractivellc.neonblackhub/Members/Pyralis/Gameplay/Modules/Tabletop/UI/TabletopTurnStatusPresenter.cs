@@ -2,13 +2,16 @@ using System.Collections.Generic;
 using TMPro;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Tabletop
 {
     /// <summary>
     /// Lightweight UI binding for local tabletop turn proofs.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Tabletop",
         CapabilityPath = "Tabletop/Board/Tabletop Turn Status Presenter",
@@ -19,6 +22,7 @@ namespace NeonBlack.Gameplay.Modules.Tabletop
         SuccessChecks = new[] { "The HUD label correctly displays the name of the active participant's seat." },
         Tags = new[] { "capability:Tabletop" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Tabletop/Tabletop Turn Status Presenter")]
     public sealed class TabletopTurnStatusPresenter : MonoBehaviour, IRuntimeValidationProvider
     {

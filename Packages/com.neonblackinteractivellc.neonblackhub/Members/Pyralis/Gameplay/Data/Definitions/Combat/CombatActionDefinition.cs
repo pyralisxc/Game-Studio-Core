@@ -2,13 +2,16 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions.Combat
 {
     /// <summary>
     /// Authored shared combat move that can be reused by 2D, 2.5D, and rigged 3D actors.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Combat, Animation",
         CapabilityPath = "Combat/Actions/Combat Action Definition",
@@ -19,6 +22,7 @@ namespace NeonBlack.Gameplay.Data.Definitions.Combat
         RoleTags = new[] { "IntentRouteEssential", "CombatDefinitionRouteSupport" },
         Tags = new[] { "capability:Combat", "capability:Animation", "runtime:Combat", "runtime:AnimationPresentation" }
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Combat/Combat Action Definition", fileName = "CombatActionDefinition")]
     public class CombatActionDefinition : ScriptableObject, IRuntimeValidationProvider
     {

@@ -3,10 +3,13 @@ using NeonBlack.Gameplay.Data.Participants;
 using NeonBlack.Gameplay.Core.Types.Animation;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Character
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "Animation, V F X",
         CapabilityPath = "Presentation/Feedback/Pawn2D Presentation Component",
@@ -23,6 +26,7 @@ namespace NeonBlack.Gameplay.Modules.Character
         SuccessChecks = new[] { "Move the pawn and verify the sprite tilts and tints according to velocity." },
         Tags = new[] { "capability:Animation", "capability:VFX", "axiom:Dimensions2D" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Modules/Character/Sprite2D/Pawn 2D Presentation Component")]
     [RequireComponent(typeof(Pawn2DMovementComponent))]
     public sealed partial class Pawn2DPresentationComponent : MonoBehaviour, IPawnPresentationModule, IRuntimeValidationProvider

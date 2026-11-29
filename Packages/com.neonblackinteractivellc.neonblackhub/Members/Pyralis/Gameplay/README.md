@@ -14,7 +14,7 @@ The current source of truth is a shared gameplay stack built around:
 - scene-owned Cinemachine routing through `CameraRigProfile.focusMode` and reflected camera recipe values
 - explicit pawn sibling components for physical identity
 - direct module-owned components and profiles for optional gameplay capabilities
-- PYS contract metadata on gameplay scripts that own setup meaning
+- gated PYS contract metadata on gameplay scripts that own setup meaning
 
 Core motto:
 
@@ -24,11 +24,13 @@ Core motto:
 - Dependency analysis discovers setup relationships.
 - Validators witness local semantic readiness.
 - The graph compiles understanding.
-- PYS Authoring observes gameplay contract evidence from its own package lane.
+- When available, PYS Authoring observes gameplay contract evidence from its own package lane.
 
 ## Authoring Surface Direction
 
-Game Studio Core should feel simple in Unity even when its internals are modular. Prefer clear scene roots, prefab modules, profile assets, and Cameron-authored package samples over scattered setup scripts. PYS observes gameplay evidence from the package; it does not replace Unity's native Inspector, prefab, and sample workflows.
+Game Studio Core should feel simple in Unity even when its internals are modular. Prefer clear scene roots, prefab modules, profile assets, and Cameron-authored package samples over scattered setup scripts. When restored, PYS observes gameplay evidence from the package; it does not replace Unity's native Inspector, prefab, and sample workflows.
+
+PYS contract metadata is temporarily gated behind `NEONBLACK_ENABLE_PYS_AUTHORING` while the external `com.pys.authoring` package is unavailable. The package and assembly references have been removed from this project for now; restore them before defining the symbol to re-enable contract discovery.
 
 ## Supported pawn presentation targets
 
@@ -48,27 +50,26 @@ Rigged 3D support is Animator-driven and intended for both `Generic` and `Humano
 - Participant topology describes how control enters the session: solo auto-start, Unity `PlayerInputManager` local join, network authority, or hybrid local/networked join.
 - Camera profiles describe what is **watched** and which saved Cinemachine recipe values should apply. Cinemachine owns composition, damping, offsets, lens behavior, and blend mechanics.
 - Scenes own scene-scale direction: bootstrap, lifetime scope, camera rig, spawners, scene services, and proof-specific objects.
-- Gameplay scripts expose setup evidence through gameplay contracts; PYS Authoring reads that evidence from its own package.
+- Gameplay scripts expose setup evidence through gameplay contracts; PYS Authoring will read that evidence when the external package is restored.
 - Gameplay state that advances over time uses `GameplayTickBehaviour` and `GameplayTickContext` in the owning domain. Presentation, HUD effects, camera smoothing, and local input polling may use Unity `Update`/`LateUpdate` directly when they only display or collect state.
 
 ## Verification rule of thumb
 
 - Manual Unity play proofs test gameplay feel and whether the authored route actually works.
-- Automated tests protect data transfer, ownership, routing, PYS contract consumption, and refactor seams.
-- PYS Authoring JSON exports can be used as external diagnostics for contract evidence.
+- Automated tests are intentionally absent while gameplay mechanics are being worked out; use Unity Editor compilation and manual Play Mode proofs for now.
+- PYS Authoring JSON exports can be used as external diagnostics for contract evidence when the integration is restored.
 
-Do not keep broad optional domain matrices or documentation audits in the active suite. The default gate should catch broken seams without pretending to replace manual proof play.
+Keep active docs focused on current ownership and decisions rather than broad optional domain matrices or execution history. Manual Unity proofs remain the current validation gate.
 
 ## Layout
 
 - `Core/`: stable contracts plus tiny shared type vocabulary such as movement modes, presentation lanes, animation signals, action value language, and narrow optional sinks/publishers; runtime contracts are grouped by seam family such as combat, movement, interaction, session, feedback, time, and scene
-- `Data/`: ScriptableObject definitions, profiles, config assets such as `GameConfig`, and data-backed handoff contracts such as participant and interaction dispatch context; authored combat data lives here, not in the Combat runtime namespace
+- `Data/`: ScriptableObject definitions, profiles, and data-backed handoff contracts such as participant and interaction dispatch context; authored combat data lives here, not in the Combat runtime namespace
 - `Editor/`: tactical custom inspectors for local gameplay fields
 - `Glue/`: bootstrap, lifetime scope, session services, participant services, input routing, participant spawning, route composition, and service-registration wiring that makes authored modules run
 - `Modules/`: reusable gameplay capability families such as character, combat, traversal, hazards, enemies, encounters, environment, interaction/collectibles, feedback, scoring, tabletop, settings, input, spawning, and RPG; broad modules should expose child folders for their real subsystems instead of keeping feature pieces at the module root
 - `Networking/`: ownership, authority, and backend-facing runtime contracts
 - `Presentation/`: cross-feature visual and camera infrastructure
-- `Tests/`: package-level validation infrastructure
 - `Docs/`: setup and architecture notes
 
 Core is intentionally not an implementation home. Authored input setup is owned by `InputProfile`, gameplay config assets live under `Data/Config`, runtime session context lives under `Glue/Lifetime`, and optional feature domains live under `Modules`. The root `NeonBlack.Gameplay` assembly is a compatibility facade over `NeonBlack.Gameplay.Glue`; new composition code should reference or live in Glue directly instead of expanding the facade.
@@ -99,6 +100,6 @@ For participant-spawned pawns, profile fields belong on `PawnDefinition`; prefab
 
 - `Docs/CURRENT_STATE_AUDIT.md` for current health, risks, Hygiene baseline, and verification posture.
 - `Docs/ARCHITECTURE_BLUEPRINT.md` for runtime ownership, folderbase, and system boundaries.
-- `Docs/AUTHORING_SURFACE_REFACTOR_AUDIT.md` and `Docs/AUTHORING_SURFACE_REFACTOR_CHANGELOG.md` while the package-wide authoring surface simplification lane is active.
-- The installed/source `com.pys.authoring` package docs for PYS Authoring behavior, projections, exports, and target-project integration.
+- `Docs/AUTHORING_SURFACE_INVENTORY.md` for current authored-surface ownership and simplification pressure.
+- When available, the `com.pys.authoring` package docs for PYS Authoring behavior, projections, exports, and target-project integration.
 - `Docs/FEATURE_DEVELOPMENT_ROADMAP.md` for current expansion priorities.

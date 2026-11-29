@@ -3,10 +3,13 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Participants;
 using TMPro;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Feedback.UI
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         Category = "U I",
         CapabilityPath = "UI/HUD/Participant Feedback Hud Presenter",
@@ -16,6 +19,7 @@ namespace NeonBlack.Gameplay.Modules.Feedback.UI
         SuccessChecks = new[] { "Feedback messages (e.g. status applied) appear in the UI." },
         Tags = new[] { "capability:UI" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Feedback/UI/Participant Feedback HUD Presenter")]
     public class ParticipantFeedbackHudPresenter : MonoBehaviour, IRuntimeValidationProvider
     {

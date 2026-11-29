@@ -1,13 +1,16 @@
 using NeonBlack.Gameplay.Data.Profiles;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Definitions
 {
     /// <summary>
     /// Authored seat/participant defaults used by sessions and local join flows.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "participant.default",
         Category = "Participants",
@@ -27,6 +30,7 @@ namespace NeonBlack.Gameplay.Data.Definitions
         RoleTags = new[] { "IntentRouteEssential", "ParticipantRouteSupport", "Participant", "InputOwner", "PawnOwner" },
         Tags = new[] { "capability:Participants", "runtime:PlatformCore", "runtime:CharacterPawnGameplay" }
     )]
+#endif
 [CreateAssetMenu(menuName = "NeonBlack/Definitions/Participant Definition", fileName = "ParticipantDefinition", order = 20)]
     public class ParticipantDefinition : ScriptableObject
     {

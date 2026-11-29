@@ -10,7 +10,9 @@ using NeonBlack.Gameplay.Modules.Character;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using VContainer;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Glue.InputRouting
 {
@@ -18,6 +20,7 @@ namespace NeonBlack.Gameplay.Glue.InputRouting
     /// Watches PlayerInput instances and maps them into the participant roster.
     /// This keeps the session local-first while matching an N-participant model.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "participant.input-router",
         Category = "Input, Setup",
@@ -41,6 +44,7 @@ namespace NeonBlack.Gameplay.Glue.InputRouting
         Tags = new[] { "capability:Input", "capability:Setup", "runtime:PlatformCore" },
         Selectable = false
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/Setup/Participant Input Router")]
     public class ParticipantInputRouter : MonoBehaviour, IRuntimeValidationProvider
     {

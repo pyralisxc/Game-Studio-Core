@@ -7,10 +7,13 @@ using NeonBlack.Gameplay.Modules.Rpg.Runtime;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Rpg.UI
 {
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "feature.rpg.vendor.ui",
         Category = "Inventory",
@@ -20,6 +23,7 @@ namespace NeonBlack.Gameplay.Modules.Rpg.UI
         SuccessChecks = new[] { "Verify that the vendor panel displays offers and correctly calculates total prices." },
         Tags = new[] { "capability:Inventory", "runtime:CharacterPawnGameplay", "lane:RPG" }
     )]
+#endif
     [AddComponentMenu("NeonBlack/Gameplay/RPG/UI/RPG Vendor Panel Presenter")]
     public sealed class RpgVendorPanelPresenter : MonoBehaviour, IRuntimeValidationProvider
 {

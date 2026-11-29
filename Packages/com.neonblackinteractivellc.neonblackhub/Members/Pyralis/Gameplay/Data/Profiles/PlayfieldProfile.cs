@@ -2,13 +2,16 @@ using System.Collections.Generic;
 using NeonBlack.Gameplay.Core.Enums;
 using NeonBlack.Gameplay.Core.Contracts;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Data.Profiles
 {
     /// <summary>
     /// Defines gameplay-space rules independent from camera framing.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "playfield.profile",
         Category = "Movement, Setup",
@@ -27,6 +30,7 @@ namespace NeonBlack.Gameplay.Data.Profiles
         Tags = new[] { "capability:Movement", "capability:Setup", "runtime:CharacterPawnGameplay" },
         Selectable = false
     )]
+#endif
     [CreateAssetMenu(menuName = "NeonBlack/Profiles/Playfield Profile", fileName = "PlayfieldProfile", order = -80)]
     public class PlayfieldProfile : ScriptableObject, IRuntimeValidationProvider, IPlayfieldBoundsProvider
     {

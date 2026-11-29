@@ -5,13 +5,16 @@ using NeonBlack.Gameplay.Core.Contracts;
 using NeonBlack.Gameplay.Data.Definitions.Rules;
 using NeonBlack.Gameplay.Modules.Tabletop.Runtime;
 using UnityEngine;
+#if NEONBLACK_ENABLE_PYS_AUTHORING
 using Pys.Authoring.Contracts;
+#endif
 
 namespace NeonBlack.Gameplay.Modules.Tabletop
 {
     /// <summary>
     /// Scene-facing presenter that turns an authored board definition into selectable board objects.
     /// </summary>
+#if NEONBLACK_ENABLE_PYS_AUTHORING
     [AuthoringContract(
         StableId = "proof.board-card-action",
         Category = "Tabletop, Grid",
@@ -24,6 +27,7 @@ namespace NeonBlack.Gameplay.Modules.Tabletop
         SuccessChecks = new[] { "Click 'Rebuild Board' in the inspector and verify the grid is generated." },
         Tags = new[] { "capability:Tabletop", "capability:Grid" }
     )]
+#endif
     [RequireComponent(typeof(TabletopBoardSelectionController))]
     [AddComponentMenu("NeonBlack/Gameplay/Tabletop/Tabletop Board Grid Presenter")]
     public sealed class TabletopBoardGridPresenter : MonoBehaviour, IRuntimeValidationProvider
